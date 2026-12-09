@@ -1,7 +1,6 @@
 {
   "what": "An 8-track sample groovebox inspired by the Elektron Digitakt: 16 steps with parameter locks, trig conditions, retrigs, per-track lengths and swing. Filter, envelopes and LFO per track, delay, reverb, compressor. Own samples via a web tool. Needs Google Chrome: Firefox and Safari do not work.",
   "author": "Ambrosius Amper",
-  "displayname": "AmperBeats",
   "kinds": [
     "groove",
     "drums"
