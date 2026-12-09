@@ -59,7 +59,7 @@ td .icon { padding: 4px 9px; }
 <body>
 <main>
   <h1><b>AmperBeats</b> Sample-Werkstatt</h1>
-  <p class="sub">Eigene Samples für den FM-1 vorbereiten und übertragen. In Chrome öffnen, den FM-1 per USB anschließen.</p>
+  <p class="sub">Eigene Samples für den FM-1 vorbereiten und übertragen. In <b>Google Chrome</b> öffnen, den FM-1 per USB anschließen. Firefox und Safari funktionieren nicht.</p>
 
   <section>
     <h2>1 · Verbindung</h2>
@@ -804,7 +804,7 @@ $("#bankfile").onchange = async (e) => {
   catch (err) { msg(err.message || String(err), true); }
   e.target.value = "";
 };
-if (!navigator.requestMIDIAccess) { $("#conn").textContent = "Dieser Browser kann kein MIDI. Bitte Chrome verwenden."; $("#conn").className = "status bad"; $("#connect").disabled = true; }
+if (!navigator.requestMIDIAccess || !/Chrome\//.test(navigator.userAgent) || /Firefox|FxiOS/.test(navigator.userAgent)) { $("#conn").textContent = "Bitte diese Seite in Google Chrome öffnen. Firefox und Safari funktionieren nicht."; $("#conn").className = "status bad"; $("#connect").disabled = true; }
 render();
 </script>
 </body>
