@@ -59,7 +59,7 @@ td .icon { padding: 4px 9px; }
 <body>
 <main>
   <h1><b>AmperBeats</b> Sample Workshop</h1>
-  <p class="sub">Prepare your own samples and put them on the FM-1. Open in Chrome or Edge with the FM-1 connected by USB.</p>
+  <p class="sub">Prepare your own samples and put them on the FM-1. Open in <b>Google Chrome</b> with the FM-1 connected by USB. Firefox and Safari do not work.</p>
 
   <section>
     <h2>1 · Connection</h2>
@@ -370,7 +370,7 @@ $("#bankfile").onchange = async (e) => {
   catch (err) { msg(err.message || String(err), true); }
   e.target.value = "";
 };
-if (!navigator.requestMIDIAccess) { $("#conn").textContent = "This browser has no Web MIDI. Please use Chrome or Edge."; $("#conn").className = "status bad"; $("#connect").disabled = true; }
+if (!navigator.requestMIDIAccess || !/Chrome\//.test(navigator.userAgent) || /Firefox|FxiOS/.test(navigator.userAgent)) { $("#conn").textContent = "Please open this page in Google Chrome. Firefox and Safari do not work."; $("#conn").className = "status bad"; $("#connect").disabled = true; }
 render();
 </script>
 </body>

@@ -14,7 +14,7 @@ Von Ambrosius Amper · MPL-2.0 · [English](README.md)
 - **16-Schritt-Sequencer** mit Live-Aufnahme, Parameter-Locks (40 pro Muster), Bedingungen (Wahrscheinlichkeit,
   A:B, 1ST, PRE), Retrig mit Lautstärkeverlauf, Swing und eigener Länge pro Spur (Polyrhythmen).
 - **16 Muster**, Mutes pro Muster gespeichert, Spuren kopieren und einfügen, auch zwischen Mustern.
-- **Eigene Samples:** bis zu 127, in 16 oder 4 Bit, mit der Seite Sample-Werkstatt in Chrome. Single Cycles werden
+- **Eigene Samples:** bis zu 127, in 16 oder 4 Bit, mit der Seite Sample-Werkstatt in Google Chrome. Single Cycles werden
   erkannt, geloopt und gestimmt.
 - **MIDI:** Spur 1–8 auf Kanal 1–8 mit den CC-Nummern des Digitakt, Effekte auf Kanal 9, Auto-Kanal 10.
   Der FM-1 ist Taktgeber: Er sendet MIDI-Clock, Start und Stop über USB (einzeln abschaltbar).
@@ -23,7 +23,10 @@ Die Anzeige am Gerät ist englisch.
 
 ## Installieren
 
-Über **[The Firmware Hub](https://thefirmwarehub.com/)** mit Chrome oder Edge, der FM-1 per USB angeschlossen. Der
+> **Nur mit Google Chrome.** Installation und Sample-Werkstatt funktionieren nur in Google Chrome am Computer.
+> Firefox und Safari funktionieren nicht.
+
+Über **[The Firmware Hub](https://thefirmwarehub.com/)** in Google Chrome, der FM-1 per USB angeschlossen. Der
 Installer des Hubs kann auch die Original-Firmware von M-VAVE zurückspielen. Die Installation geschieht auf eigene
 Gefahr.
 
@@ -32,7 +35,7 @@ Gefahr.
 Auf der Projektseite **[zedehzedeh.github.io/AmperBeats](https://zedehzedeh.github.io/AmperBeats/)**:
 
 - Bedienungsanleitung (Deutsch, Englisch) und MIDI-Implementationstabelle (Deutsch, Englisch) als A4-PDF
-- Die **Sample-Werkstatt**: eigene Samples auf den FM-1 bringen (Chrome oder Edge)
+- Die **Sample-Werkstatt**: eigene Samples auf den FM-1 bringen (nur Google Chrome)
 
 ## Aus dem Quelltext bauen
 

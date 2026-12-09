@@ -13,14 +13,17 @@ By Ambrosius Amper · MPL-2.0 · [Deutsch](README.de.md)
 - **16-step sequencer** with live recording, parameter locks (40 per pattern), trig conditions (probability, A:B,
   1ST, PRE), retrigs with fades, swing, and a length of its own for each track (polyrhythms).
 - **16 patterns**, mutes saved per pattern, copy and paste of tracks, also between patterns.
-- **Your own samples:** up to 127, 16 or 4 bit, with the Sample Workshop page in Chrome. Single cycles are detected,
+- **Your own samples:** up to 127, 16 or 4 bit, with the Sample Workshop page in Google Chrome. Single cycles are detected,
   looped and tuned.
 - **MIDI:** tracks 1–8 on channels 1–8 with the Digitakt's CC numbers, effects on channel 9, auto channel 10.
   The FM-1 is the clock master: it sends MIDI clock, start and stop over USB (each can be switched off).
 
 ## Install
 
-Install it from **[The Firmware Hub](https://thefirmwarehub.com/)** with Chrome or Edge and the FM-1 connected by
+> **Google Chrome only.** Installing and the Sample Workshop work only in Google Chrome on the computer.
+> Firefox and Safari do not work.
+
+Install it from **[The Firmware Hub](https://thefirmwarehub.com/)** in Google Chrome with the FM-1 connected by
 USB. The hub's installer can also put M-VAVE's own firmware back. You install it at your own risk.
 
 ## Manuals and tools
@@ -28,7 +31,7 @@ USB. The hub's installer can also put M-VAVE's own firmware back. You install it
 On the project page, **[zedehzedeh.github.io/AmperBeats](https://zedehzedeh.github.io/AmperBeats/)**:
 
 - Manual (English, German) and MIDI implementation chart (English, German), as A4 PDFs
-- The **Sample Workshop**: put your own samples on the FM-1 (Chrome or Edge)
+- The **Sample Workshop**: put your own samples on the FM-1 (Google Chrome only)
 
 | | |
 | --- | --- |
