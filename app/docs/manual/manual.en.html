@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AmperBeats – Manual</title>
+<link rel="stylesheet" href="style.css"></head><body>
+
+<h1>AmperBeats – Manual</h1>
+<div class="sub">Firmware for the M-VAVE FM-1 · version 1.0 · by Ambrosius Amper · MPL-2.0</div>
+
+<p>AmperBeats turns the M-VAVE FM-1 into an 8-track sample groovebox, inspired by the Elektron Digitakt.</p>
+<ul>
+<li>8 sample tracks with filter, envelopes, LFO and lo-fi</li>
+<li>Delay and reverb as send effects, a master compressor with sidechain</li>
+<li>A 16-step sequencer with parameter locks, trig conditions, retrigs, swing, mutes and a length of its own for each track</li>
+<li>16 pattern slots</li>
+<li>MIDI as on the Digitakt: tracks 1–8 on channels 1–8, effects on channel 9, auto channel 10</li>
+<li>The FM-1 is the clock master: it sends MIDI clock, start and stop over USB</li>
+</ul>
+
+<div class="shots">
+<img src="../img/screen-seq.png" alt="Sequencer"><img src="../img/screen-flt.png" alt="Filter menu">
+<img src="../img/screen-lfo.png" alt="LFO menu"><img src="../img/screen-cmp.png" alt="Compressor">
+</div>
+
+<h2>Installing</h2>
+<ol>
+<li>Connect the FM-1 to the computer by USB.</li>
+<li>Open <b>The Firmware Hub</b> (thefirmwarehub.com) in Chrome or Edge, pick AmperBeats and follow the installer. Safari cannot use Web MIDI.</li>
+<li>Allow the page to use MIDI when the browser asks.</li>
+</ol>
+<p>The hub's installer can also put M-VAVE's own firmware back. You install AmperBeats at your own risk. Saved patterns and samples stay when you update AmperBeats.</p>
+
+<h2>Keys and knobs</h2>
+<p>Every control has a fixed job. Combinations are in the sections below and in the quick reference at the end.</p>
+<table>
+<tr><th style="width:34%">Control</th><th>Job</th></tr>
+<tr><td>ALGO (left knob)</td><td>Tempo, 30–300 BPM</td></tr>
+<tr><td>SELECT (left knob)</td><td>Choose the track</td></tr>
+<tr><td>PRESETS (left knob)</td><td>Choose the track's sample; it plays briefly</td></tr>
+<tr><td>K1–K4 (right knobs)</td><td>The four values of the open menu</td></tr>
+<tr><td>White keys 1–8</td><td>Play tracks 1–8 (velocity sensitive)</td></tr>
+<tr><td>White keys 9–16</td><td>Mute / unmute tracks 1–8</td></tr>
+<tr><td>White keys 1–16 with REC on</td><td>The 16 steps of the selected track</td></tr>
+<tr><td>Black keys 1–8 (“track keys”)</td><td>Select track 1–8</td></tr>
+<tr><td>PLAY</td><td>Start / stop</td></tr>
+<tr><td>REC</td><td>Step entry on / off</td></tr>
+<tr><td>SAVE / SEQ</td><td>Save / load patterns</td></tr>
+<tr><td>HOME</td><td>Close the menu</td></tr>
+<tr><td>FX · EDIT · ENV · SEL · LFO · GLO · ARP</td><td>Menus: effects · filter · amp · source · LFO · global · trig</td></tr>
+<tr><td>OCT− / OCT+ (held)</td><td>Track length / pattern length</td></tr>
+</table>
+<p>The black keys to the right of the eighth have no job.</p>
+<p><b>Menus:</b> a menu key opens its menu. Pressing the same key again goes to the next page; the page shows at the top right, e.g. 1/2. HOME closes the menu. Track menus work on the selected track, which is shown at the bottom.</p>
+
+<h2>The screen</h2>
+<p>Without a menu, the screen shows the sequencer: all 8 tracks with number, sample name and their 16 steps. Set steps are orange, the playing step is bright, and steps that are never reached because of a length setting are only a short line. A muted track shows <b>M</b> in place of its number and grey steps.</p>
+<table>
+<tr><th style="width:34%">Mark on a step</th><th>Meaning</th></tr>
+<tr><td>Line at the bottom</td><td>The step has parameter locks</td></tr>
+<tr><td>Dot at the top</td><td>The step has a trig condition</td></tr>
+<tr><td>Two lines in the middle</td><td>The step has a retrig</td></tr>
+</table>
+<p>Short messages appear at the top left, such as START, TEMPO 120 or SAVED.</p>
+
+<h2>Sequencer</h2>
+<p><b>Play and tempo:</b> PLAY starts and stops. ALGO sets the tempo. The tempo belongs to the pattern.</p>
+<h3>Entering steps (REC)</h3>
+<ol>
+<li>Choose the track with SELECT or a track key.</li>
+<li>Press REC. The 16 white keys are now the 16 steps; set steps light dimly.</li>
+<li>A white key on an empty step sets it at once.</li>
+<li>A set step is removed when you <b>release</b> its key, but only if you did not hold it to set something.</li>
+<li>Press REC again to leave step entry.</li>
+</ol>
+<h3>Live recording</h3>
+<p>Hold REC and press PLAY; REC blinks.</p>
+<ul>
+<li>What you play on white keys 1–8, or over MIDI on channels 1–8 and 10, lands on the nearest step.</li>
+<li>Holding a track key erases that track's steps as the playback passes over them.</li>
+<li>Knob moves from a MIDI controller become parameter locks on the playing step, if the track has a trig there.</li>
+<li>REC ends live recording.</li>
+</ul>
+<h3>Lengths</h3>
+<p><b>Track length:</b> hold OCT− and press a white key; key 5 means 5 steps. The selected track then loops over 5 steps while the others go on. This makes polyrhythms.</p>
+<p><b>Pattern length:</b> hold OCT+ and press a white key. After that many steps all tracks start again together, and a queued pattern changes there. With 12, for example, the pattern runs in 3/4.</p>
+<p>While OCT− or OCT+ is held, the keys light up to the length that is set. At most 16 steps.</p>
+<p><b>Swing:</b> in menu GLO, page 1, from 50 % (no swing) to 80 %. Every second 16th comes later; the MIDI clock that is sent stays even. Swing belongs to the pattern.</p>
+<p><b>Mute:</b> outside step entry, white keys 9–16 mute and unmute tracks 1–8, also while the pattern plays and while recording live. The keys light dimly while the track plays and are dark when it is muted. Only the sequencer is muted: played from keys 1–8 or over MIDI, the track still sounds. Mutes belong to the pattern.</p>
+
+<h2>Saving and loading patterns</h2>
+<p>There are 16 pattern slots, one per white key. At power-on the FM-1 loads the pattern used last.</p>
+<ul>
+<li><b>Save to the current slot:</b> press SAVE briefly.</li>
+<li><b>Save to another slot:</b> hold SAVE and press a white key 1–16. This is also how you copy a whole pattern.</li>
+<li><b>Load:</b> hold SEQ and press a white key. While the sequencer runs, the pattern changes at the end of the pattern length.</li>
+</ul>
+<p>While SAVE or SEQ is held, used slots light dimly and the current one brightly. SAVE lights when there are unsaved changes.</p>
+<table>
+<tr><th>Belongs to the pattern</th><th>Belongs to the device</th></tr>
+<tr><td>Steps, track and pattern lengths</td><td>CLK and S/S</td></tr>
+<tr><td>All sound values of the 8 tracks</td><td>Master volume</td></tr>
+<tr><td>Effect values (delay, reverb)</td><td>Compressor</td></tr>
+<tr><td>Tempo, swing, mutes</td><td>The sample bank</td></tr>
+<tr><td>Locks, conditions, retrigs</td><td></td></tr>
+</table>
+<p>Device settings save themselves 2 seconds after the last change.</p>
+
+<h2>Locks, conditions and retrigs</h2>
+<p>All three are set per step, always the same way: <b>REC on, hold the step (white key), turn a knob in the right menu.</b> The bottom line then shows e.g. “LOCK STEP 5 (3/40)”.</p>
+<h3>Parameter locks</h3>
+<ul>
+<li>Open a track menu (EDIT, ENV, SEL or LFO), hold a step and turn K1–K4. Locked values have a white name.</li>
+<li>Sample lock: hold a step and turn PRESETS.</li>
+<li>A lock acts from its step until the track's next trig.</li>
+<li>Up to 40 locks per pattern.</li>
+</ul>
+<h3>Trig conditions (menu TRIG, key ARP)</h3>
+<table>
+<tr><th style="width:15%">COND (K1)</th><th style="width:18%">VAL (K2)</th><th>The step plays …</th></tr>
+<tr><td>OFF</td><td>–</td><td>always</td></tr>
+<tr><td>%</td><td>1–100 %</td><td>with this probability</td></tr>
+<tr><td>A:B</td><td>1:2 … 8:8</td><td>on the A-th of every B cycles of the track</td></tr>
+<tr><td>1ST</td><td>–</td><td>only in the first cycle after start or a pattern change</td></tr>
+<tr><td>!1ST</td><td>–</td><td>in every cycle but the first</td></tr>
+<tr><td>PRE</td><td>–</td><td>when the track's previous condition played</td></tr>
+<tr><td>!PRE</td><td>–</td><td>when the track's previous condition did not play</td></tr>
+</table>
+<p>Up to 20 conditions per pattern. A cycle counts per track, by its own length. With % and !PRE you can build “either this hit or that one”.</p>
+<h3>Retrigs (menu TRIG)</h3>
+<ul>
+<li><b>RTRG (K3):</b> OFF, 2X, 3X, 4X, 6X or 8X: how often the step sounds, evenly spread over its length.</li>
+<li><b>FADE (K4):</b> centre = even, left = getting softer, right = getting louder. Fully left, the last hit is silent. FADE works once RTRG is set.</li>
+<li>A retrig takes one of the 40 lock slots, with FADE two.</li>
+</ul>
+<p><b>Clearing:</b> hold a step and press HOME to remove its locks, condition and retrig; the step stays. Tapping a set step removes it with everything.</p>
+
+<h2>Copying and clearing tracks</h2>
+<p>All of these need <b>REC on</b>. Track keys are black keys 1–8.</p>
+<ul>
+<li><b>Copy a track within the pattern:</b> hold the source's track key and press the target's track key. The target gets rhythm, length, locks, conditions and the whole sound. Message e.g. “TRACK 3 &gt; 6 COPIED”.</li>
+<li><b>Clear a track:</b> hold its track key and press HOME. Steps, locks and conditions go; sound and length stay.</li>
+<li><b>Move a track to another pattern:</b>
+<ol>
+<li>Hold the track key and press SAVE: “TRACK COPIED”. Nothing is saved by this.</li>
+<li>Load the other pattern with SEQ + a white key.</li>
+<li>Hold the target's track key and press SEQ: “PASTED TO TRACK n”.</li>
+<li>Save with SAVE.</li>
+</ol></li>
+</ul>
+<p>The copied track stays until power-off or the next copy. If the free slots for locks or conditions are not enough, “NOT ALL FITTED” appears.</p>
+
+<h2 class="page">The menus</h2>
+<p>Each row is a menu page, the columns are the knobs K1–K4. The number in brackets is the MIDI CC that sets the same value.</p>
+<table>
+<tr><th>Key</th><th>Page</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th></tr>
+<tr><td>FX</td><td>1 DELAY</td><td>TIME (85)</td><td>FDBK (88)</td><td>PING (86)</td><td>VOL (92)</td></tr>
+<tr><td>FX</td><td>2 REVERB</td><td>PRE (24)</td><td>DEC (25)</td><td>TONE (27)</td><td>VOL (31)</td></tr>
+<tr><td>EDIT</td><td>1 FILTER</td><td>FREQ (74)</td><td>RESO (75)</td><td>TYPE (76)</td><td>ENV (77)</td></tr>
+<tr><td>EDIT</td><td>2 ENVELOPE</td><td>ATK (70)</td><td>DEC (71)</td><td>SUS (72)</td><td>REL (73)</td></tr>
+<tr><td>ENV</td><td>1 ENVELOPE</td><td>ATK (78)</td><td>HOLD (79)</td><td>DEC (80)</td><td>DRV (81)</td></tr>
+<tr><td>ENV</td><td>2 LEVEL</td><td>LEV (95)</td><td>PAN (10)</td><td>DEL (82)</td><td>REV (83)</td></tr>
+<tr><td>SEL</td><td>1 SAMPLE</td><td>TUNE (16)</td><td>PLAY (17)</td><td>BITS (18)</td><td>LEV (23)</td></tr>
+<tr><td>SEL</td><td>2 SLICE</td><td>STRT (20)</td><td>LEN (21)</td><td>LOOP (22)</td><td>SMPL (19)</td></tr>
+<tr><td>LFO</td><td>1 LFO</td><td>SPD (102)</td><td>WAVE (106)</td><td>DEST (105)</td><td>DEP (109)</td></tr>
+<tr><td>LFO</td><td>2 LFO MODE</td><td>MODE (108)</td><td>PHAS (107)</td><td>FADE (104)</td><td>–</td></tr>
+<tr><td>GLO</td><td>1 GLOBAL</td><td>CLK</td><td>S/S</td><td>MST</td><td>SWNG</td></tr>
+<tr><td>GLO</td><td>2 COMPR.</td><td>THR</td><td>RAT</td><td>ATK</td><td>REL</td></tr>
+<tr><td>GLO</td><td>3 COMPR. 2</td><td>GAIN</td><td>MIX</td><td>SC</td><td>–</td></tr>
+<tr><td>ARP</td><td>STEP</td><td>COND</td><td>VAL</td><td>RTRG</td><td>FADE</td></tr>
+</table>
+
+<h3>FX – effects (all tracks, MIDI channel 9)</h3>
+<ul>
+<li>TIME: delay time as a note value, 18 steps from a 1/32 triplet to a dotted whole note. If it would be longer than 2 seconds at the current tempo, it is halved, and the screen says so.</li>
+<li>FDBK: repeats. PING: ping-pong left/right on or off. VOL: delay volume.</li>
+<li>PRE: reverb pre-delay. DEC: reverb length. TONE: bright or dark. VOL: reverb volume.</li>
+<li>How much each track sends to delay and reverb is set in menu ENV, page 2, with DEL and REV.</li>
+</ul>
+<h3>EDIT – filter (track)</h3>
+<ul>
+<li>FREQ: cutoff. RESO: resonance. TYPE: LP2, LP1, HP1, HP2, BP, BS or PK.</li>
+<li>ENV: how far the filter envelope moves the cutoff. Centre = none, right opens, left closes.</li>
+<li>Page 2: attack, decay, sustain and release of this filter envelope.</li>
+</ul>
+<h3>ENV – amp and level (track)</h3>
+<ul>
+<li>ATK: attack, about 1 ms fully left. HOLD: how long the full level is held; fully right (NOTE) for as long as the note sounds. DEC: decay. DRV: overdrive.</li>
+<li>LEV: track volume. PAN: stereo position. DEL / REV: send to delay and reverb.</li>
+</ul>
+<h3>SEL – source (track)</h3>
+<ul>
+<li>TUNE: pitch in whole semitones, −24 to +24.</li>
+<li>PLAY: FWD, REV (reverse), LOOP (repeats as long as the note sounds), R-LOOP.</li>
+<li>BITS: bit reduction, OFF or 16 down to 2 bits. LEV: the sample's own level.</li>
+<li>STRT: where in the sample it starts. LEN: how much of the rest plays. LOOP: where the loop starts again (LOOP and R-LOOP only). Milliseconds are shown below.</li>
+<li>SMPL: sample slot with its name; it plays briefly as you turn. PRESETS does the same.</li>
+<li>Single-cycle samples always loop as one whole cycle; PLAY, STRT, LEN and LOOP do not act on them.</li>
+</ul>
+<h3>LFO (track)</h3>
+<ul>
+<li>SPD: speed as a note value synced to the clock, from 1/64 to 32 bars, triplets too. The time of one cycle is shown below.</li>
+<li>WAVE: TRI, SIN, SQR, SAW, EXP, RMP, RND.</li>
+<li>DEST: PITCH, FILTER, RESO, VOL, PAN, DELAY, REVERB, START, BITS. START acts only when a note starts.</li>
+<li>DEP: depth, centre = 0. For PITCH full depth is one octave.</li>
+<li>MODE: FREE (always runs), TRIG (restarts with every note), HOLD (holds one value per note), ONCE (one cycle per note), HALF (half a cycle).</li>
+<li>PHAS: start point in degrees. FADE: left fades in, right fades out; fully out over 8 cycles.</li>
+</ul>
+<h3>GLO – global and compressor (device; swing: pattern)</h3>
+<ul>
+<li>CLK: send MIDI clock over USB, ON or OFF. S/S: send start and stop, separately from the clock.</li>
+<li>MST: master volume, 100 = normal. SWNG: swing 50–80 %.</li>
+<li>THR: threshold above which the compressor acts, −40 to 0 dB. 0 dB means practically off.</li>
+<li>RAT: 2:1, 4:1, 8:1 or MAX. ATK: 0.1–100 ms. REL: 10 ms to 2 s.</li>
+<li>GAIN: make-up gain up to +20 dB. MIX: share of the compressed signal.</li>
+<li>SC: sidechain, OFF or track 1–8. That track then drives the compressor, e.g. the kick, and the rest “pumps” with it.</li>
+<li>On the compressor pages a bar at the bottom shows the gain reduction.</li>
+</ul>
+<h3>ARP – TRIG (step)</h3>
+<p>Condition and retrig, see “Locks, conditions and retrigs”.</p>
+
+<h2>Your own samples: the Sample Workshop</h2>
+<p>Put your own samples on the FM-1 with the <b>Sample Workshop</b> page (on the project page) in Chrome or Edge. Without your own samples, 8 built-in test sounds play.</p>
+<ol>
+<li>Click “Connect to the FM-1”.</li>
+<li>Drop WAV, AIFF, MP3 or FLAC files into the field, up to 127.
+<ul>
+<li>Per sample choose 16 bit (best quality) or 4 bit (about a quarter of the space, audibly rougher).</li>
+<li>▶ plays the sample as it will sound on the FM-1. ↑ ↓ change the order, ✕ removes.</li>
+<li>A single waveform is detected as a single cycle, looped cleanly and tuned so that note 60 is a C4.</li>
+</ul></li>
+<li>Click “Transfer to the FM-1”. The bar below shows how much room is left.</li>
+</ol>
+<p>Room: 256 KB for sounds; at 22 kHz about 5.9 seconds in 16 bit or about 23 seconds in 4 bit, mixed freely. “Save bank as file” and “Open bank file” keep a set on your computer.</p>
+<p>Slot 1 plays on track 1 at first, slot 2 on track 2 and so on. On the FM-1 you choose each track's sample with PRESETS or in menu SEL with SMPL.</p>
+
+<h2>MIDI</h2>
+<p>The FM-1 receives MIDI over USB and its TRS jack and sends over USB. To reach other gear without a computer, use a USB-MIDI host.</p>
+<table>
+<tr><th style="width:15%">Channel</th><th>What it does</th></tr>
+<tr><td>1–8</td><td>Tracks 1–8: notes play the track (note 60 = original pitch), CCs set its sound</td></tr>
+<tr><td>9</td><td>Effects: delay CC 85–92, reverb CC 24–31</td></tr>
+<tr><td>10</td><td>Auto channel: plays the selected track chromatically</td></tr>
+</table>
+<p>The CC numbers are the Digitakt's; the main ones are in brackets in the menu table. Values from a controller act on the track at once; while recording live they become locks. The full list is in the MIDI implementation chart.</p>
+<p><b>Clock:</b> the FM-1 is the clock master. It sends 24 clock pulses per quarter note and start and stop over USB. Both can be switched off separately in menu GLO (CLK, S/S). The clock also runs while stopped and stays even with swing. A clock received from elsewhere is ignored.</p>
+
+<h2 class="page">Quick reference</h2>
+<table>
+<tr><th>What</th><th>How</th><th style="width:14%">REC</th></tr>
+<tr><td>Start / stop</td><td>PLAY</td><td></td></tr>
+<tr><td>Tempo</td><td>turn ALGO</td><td></td></tr>
+<tr><td>Select track</td><td>turn SELECT, or a track key</td><td></td></tr>
+<tr><td>Choose sample</td><td>turn PRESETS</td><td></td></tr>
+<tr><td>Play a track</td><td>white key 1–8</td><td></td></tr>
+<tr><td>Mute / unmute a track</td><td>white key 9–16</td><td>off</td></tr>
+<tr><td>Open menu / next page</td><td>menu key</td><td></td></tr>
+<tr><td>Close menu</td><td>HOME</td><td></td></tr>
+<tr><td>Enter steps</td><td>REC, then white keys</td><td></td></tr>
+<tr><td>Live recording</td><td>hold REC + PLAY</td><td></td></tr>
+<tr><td>Live: erase a track as it plays</td><td>hold its track key</td><td>live</td></tr>
+<tr><td>Track length</td><td>hold OCT− + white key</td><td></td></tr>
+<tr><td>Pattern length</td><td>hold OCT+ + white key</td><td></td></tr>
+<tr><td>Save pattern (current slot)</td><td>SAVE briefly</td><td></td></tr>
+<tr><td>Save pattern to a slot</td><td>hold SAVE + white key</td><td></td></tr>
+<tr><td>Load pattern</td><td>hold SEQ + white key</td><td></td></tr>
+<tr><td>Set a lock</td><td>hold step + K1–K4 in a track menu</td><td>on</td></tr>
+<tr><td>Sample lock</td><td>hold step + PRESETS</td><td>on</td></tr>
+<tr><td>Condition / retrig</td><td>ARP, hold step + K1–K4</td><td>on</td></tr>
+<tr><td>Clear a step's locks</td><td>hold step + HOME</td><td>on</td></tr>
+<tr><td>Remove a step</td><td>tap a set step</td><td>on</td></tr>
+<tr><td>Copy a track</td><td>hold source track key + target track key</td><td>on</td></tr>
+<tr><td>Clear a track</td><td>hold track key + HOME</td><td>on</td></tr>
+<tr><td>Copy a track (to the clipboard)</td><td>hold track key + SAVE</td><td>on</td></tr>
+<tr><td>Paste a track</td><td>hold track key + SEQ</td><td>on</td></tr>
+</table>
+
+<p class="note">AmperBeats is free software under MPL-2.0, built on fm1-base by Charles Vestal and contributors and on felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). Source: github.com/Zedehzedeh/AmperBeats. M-VAVE and FM-1 are trademarks of their owners; Elektron and Digitakt are trademarks of Elektron Music Machines. AmperBeats is not affiliated with M-VAVE or Elektron.</p>
+</body></html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>AmperBeats – Bedienungsanleitung</title>
+<link rel="stylesheet" href="style.css"></head><body>
+
+<h1>AmperBeats – Bedienungsanleitung</h1>
+<div class="sub">Firmware für den M-VAVE FM-1 · Version 1.0 · von Ambrosius Amper · MPL-2.0</div>
+
+<p>AmperBeats macht aus dem M-VAVE FM-1 eine 8-Spur-Sample-Groovebox, inspiriert vom Elektron Digitakt.</p>
+<ul>
+<li>8 Sample-Spuren mit Filter, Hüllkurven, LFO und Lo-Fi</li>
+<li>Delay und Hall als Send-Effekte, ein Master-Kompressor mit Sidechain</li>
+<li>Ein 16-Schritt-Sequencer mit Parameter-Locks, Bedingungen, Retrig, Swing, Mutes und eigener Länge pro Spur</li>
+<li>16 Musterplätze</li>
+<li>MIDI wie beim Digitakt: Spur 1–8 auf Kanal 1–8, Effekte auf Kanal 9, Auto-Kanal 10</li>
+<li>Der FM-1 ist Taktgeber: Er sendet MIDI-Clock, Start und Stop über USB</li>
+</ul>
+<p>Die Anzeige am Gerät ist englisch. Diese Anleitung nennt die Wörter so, wie sie auf dem Bildschirm stehen.</p>
+
+<div class="shots">
+<img src="../img/screen-seq.png" alt="Sequencer"><img src="../img/screen-flt.png" alt="Filter-Menü">
+<img src="../img/screen-lfo.png" alt="LFO-Menü"><img src="../img/screen-cmp.png" alt="Kompressor">
+</div>
+
+<h2>Installieren</h2>
+<ol>
+<li>Den FM-1 per USB an den Rechner anschließen.</li>
+<li><b>The Firmware Hub</b> (thefirmwarehub.com) in Chrome oder Edge öffnen, AmperBeats wählen und dem Installer folgen. Safari kann kein Web-MIDI.</li>
+<li>Den Zugriff auf MIDI erlauben, wenn der Browser fragt.</li>
+</ol>
+<p>Der Installer des Hubs kann auch die Original-Firmware von M-VAVE zurückspielen. Die Installation geschieht auf eigene Gefahr. Gespeicherte Muster und Samples bleiben bei einem Update von AmperBeats erhalten.</p>
+
+<h2>Tasten und Regler</h2>
+<p>Jedes Bedienelement hat eine feste Aufgabe. Kombinationen stehen in den Abschnitten unten und in der Kurzübersicht am Ende.</p>
+<table>
+<tr><th style="width:34%">Bedienelement</th><th>Aufgabe</th></tr>
+<tr><td>ALGO (Regler links)</td><td>Tempo, 30–300 BPM</td></tr>
+<tr><td>SELECT (Regler links)</td><td>Spur wählen</td></tr>
+<tr><td>PRESETS (Regler links)</td><td>Sample der Spur wählen, spielt kurz an</td></tr>
+<tr><td>K1–K4 (Regler rechts)</td><td>die vier Werte des offenen Menüs</td></tr>
+<tr><td>Weiße Tasten 1–8</td><td>Spur 1–8 spielen (anschlagdynamisch)</td></tr>
+<tr><td>Weiße Tasten 9–16</td><td>Spur 1–8 stumm an / aus</td></tr>
+<tr><td>Weiße Tasten 1–16 bei REC</td><td>die 16 Schritte der gewählten Spur</td></tr>
+<tr><td>Schwarze Tasten 1–8 („Spurtasten“)</td><td>Spur 1–8 wählen</td></tr>
+<tr><td>PLAY</td><td>Start / Stop</td></tr>
+<tr><td>REC</td><td>Schritt-Eingabe an / aus</td></tr>
+<tr><td>SAVE / SEQ</td><td>Muster speichern / laden</td></tr>
+<tr><td>HOME</td><td>Menü schließen</td></tr>
+<tr><td>FX · EDIT · ENV · SEL · LFO · GLO · ARP</td><td>Menüs: Effekte · Filter · Lautstärke · Quelle · LFO · Global · Trig</td></tr>
+<tr><td>OCT− / OCT+ (gehalten)</td><td>Spurlänge / Musterlänge</td></tr>
+</table>
+<p>Die schwarzen Tasten rechts von der achten haben keine Aufgabe.</p>
+<p><b>Menüs:</b> Eine Menütaste öffnet ihr Menü. Ein weiterer Druck auf dieselbe Taste blättert zur nächsten Seite; oben rechts steht die Seite, zum Beispiel 1/2. HOME schließt das Menü. Spur-Menüs gelten für die gewählte Spur, die unten angezeigt wird.</p>
+
+<h2>Der Bildschirm</h2>
+<p>Ohne Menü zeigt der Bildschirm den Sequencer: alle 8 Spuren mit Nummer, Sample-Name und ihren 16 Schritten. Gesetzte Schritte sind orange, der laufende Schritt ist hell, und Schritte, die wegen einer Länge nie erreicht werden, sind nur ein kurzer Strich. Eine stumme Spur zeigt <b>M</b> statt ihrer Nummer und graue Schritte.</p>
+<table>
+<tr><th style="width:34%">Markierung auf einem Schritt</th><th>Bedeutung</th></tr>
+<tr><td>Strich unten</td><td>Schritt hat Locks</td></tr>
+<tr><td>Punkt oben</td><td>Schritt hat eine Bedingung</td></tr>
+<tr><td>Zwei Striche in der Mitte</td><td>Schritt hat Retrig</td></tr>
+</table>
+<p>Oben links erscheinen kurze Meldungen, etwa START, TEMPO 120 oder SAVED.</p>
+
+<h2>Sequencer</h2>
+<p><b>Abspielen und Tempo:</b> PLAY startet und stoppt. ALGO stellt das Tempo ein. Das Tempo gehört zum Muster.</p>
+<h3>Schritte eingeben (REC)</h3>
+<ol>
+<li>Mit SELECT oder einer Spurtaste die Spur wählen.</li>
+<li>REC drücken. Die 16 weißen Tasten sind jetzt die 16 Schritte, gesetzte leuchten schwach.</li>
+<li>Eine weiße Taste auf einem leeren Schritt setzt ihn sofort.</li>
+<li>Ein gesetzter Schritt wird beim <b>Loslassen</b> gelöscht, aber nur, wenn du ihn nicht gehalten und dabei etwas eingestellt hast.</li>
+<li>REC erneut drücken beendet die Eingabe.</li>
+</ol>
+<h3>Live-Aufnahme</h3>
+<p>REC halten und PLAY drücken; REC blinkt.</p>
+<ul>
+<li>Was du auf den weißen Tasten 1–8 oder per MIDI auf Kanal 1–8 und 10 spielst, landet auf dem nächstgelegenen Schritt.</li>
+<li>Eine gehaltene Spurtaste löscht die Schritte dieser Spur, über die die Wiedergabe gerade läuft.</li>
+<li>Reglerbewegungen eines MIDI-Controllers werden zu Locks auf dem laufenden Schritt, wenn die Spur dort einen Schlag hat.</li>
+<li>REC beendet die Live-Aufnahme.</li>
+</ul>
+<h3>Längen</h3>
+<p><b>Spurlänge:</b> OCT− halten und eine weiße Taste drücken; Taste 5 heißt 5 Schritte. Die gewählte Spur läuft dann im Kreis über 5 Schritte, die anderen weiter. So entstehen Polyrhythmen.</p>
+<p><b>Musterlänge:</b> OCT+ halten und eine weiße Taste drücken. Nach so vielen Schritten beginnen alle Spuren gemeinsam neu, und ein vorgemerktes Muster wechselt dort. Mit 12 läuft das Muster zum Beispiel im 3/4-Takt.</p>
+<p>Solange OCT− oder OCT+ gehalten ist, leuchten die Tasten bis zur eingestellten Länge. Höchstens 16 Schritte.</p>
+<p><b>Swing:</b> im Menü GLO, Seite 1, von 50 % (kein Swing) bis 80 %. Jedes zweite 16tel kommt später, die gesendete Clock bleibt gleichmäßig. Swing gehört zum Muster.</p>
+<p><b>Mute:</b> Außerhalb der Schritt-Eingabe schalten die weißen Tasten 9–16 die Spuren 1–8 stumm und wieder an, auch während das Muster läuft und bei der Live-Aufnahme. Die Tasten leuchten schwach, solange die Spur spielt, und sind dunkel, wenn sie stumm ist. Stumm geschaltet wird nur der Sequencer: Mit den Tasten 1–8 oder per MIDI gespielt klingt die Spur trotzdem. Mutes gehören zum Muster.</p>
+
+<h2>Muster speichern und laden</h2>
+<p>Es gibt 16 Musterplätze, einen pro weißer Taste. Beim Einschalten lädt der FM-1 das zuletzt verwendete Muster.</p>
+<ul>
+<li><b>Auf den aktuellen Platz speichern:</b> SAVE kurz drücken.</li>
+<li><b>Auf einen anderen Platz speichern:</b> SAVE halten und eine weiße Taste 1–16 drücken. So kopierst du auch ein ganzes Muster.</li>
+<li><b>Laden:</b> SEQ halten und eine weiße Taste drücken. Läuft der Sequencer, wechselt das Muster am Ende der Musterlänge.</li>
+</ul>
+<p>Solange SAVE oder SEQ gehalten ist, leuchten belegte Plätze schwach und der aktuelle hell. SAVE leuchtet, wenn es ungespeicherte Änderungen gibt.</p>
+<table>
+<tr><th>Gehört zum Muster</th><th>Gehört zum Gerät</th></tr>
+<tr><td>Schritte, Spur- und Musterlängen</td><td>CLK und S/S</td></tr>
+<tr><td>alle Klangwerte der 8 Spuren</td><td>Master-Lautstärke</td></tr>
+<tr><td>Effektwerte (Delay, Hall)</td><td>Kompressor</td></tr>
+<tr><td>Tempo, Swing, Mutes</td><td>die Sample-Bank</td></tr>
+<tr><td>Locks, Bedingungen, Retrig</td><td></td></tr>
+</table>
+<p>Geräte-Einstellungen werden 2 Sekunden nach der letzten Änderung von selbst gespeichert.</p>
+
+<h2>Locks, Bedingungen und Retrig</h2>
+<p>Alle drei stellst du pro Schritt ein, immer gleich: <b>REC an, den Schritt (weiße Taste) halten, im passenden Menü drehen.</b> Unten steht dann zum Beispiel „LOCK STEP 5 (3/40)“.</p>
+<h3>Parameter-Locks</h3>
+<ul>
+<li>Ein Spur-Menü öffnen (EDIT, ENV, SEL oder LFO), Schritt halten, K1–K4 drehen. Gelockte Werte haben einen weißen Namen.</li>
+<li>Sample-Lock: Schritt halten und PRESETS drehen.</li>
+<li>Ein Lock gilt ab seinem Schritt, bis die Spur das nächste Mal anschlägt.</li>
+<li>Bis zu 40 Locks pro Muster.</li>
+</ul>
+<h3>Bedingungen (Menü TRIG, Taste ARP)</h3>
+<table>
+<tr><th style="width:15%">COND (K1)</th><th style="width:18%">VAL (K2)</th><th>Der Schritt spielt …</th></tr>
+<tr><td>OFF</td><td>–</td><td>immer</td></tr>
+<tr><td>%</td><td>1–100 %</td><td>mit dieser Wahrscheinlichkeit</td></tr>
+<tr><td>A:B</td><td>1:2 … 8:8</td><td>im A-ten von je B Durchläufen der Spur</td></tr>
+<tr><td>1ST</td><td>–</td><td>nur im ersten Durchlauf nach Start oder Musterwechsel</td></tr>
+<tr><td>!1ST</td><td>–</td><td>außer im ersten Durchlauf</td></tr>
+<tr><td>PRE</td><td>–</td><td>wenn die vorige Bedingung dieser Spur gespielt hat</td></tr>
+<tr><td>!PRE</td><td>–</td><td>wenn die vorige Bedingung dieser Spur nicht gespielt hat</td></tr>
+</table>
+<p>Bis zu 20 Bedingungen pro Muster. Ein Durchlauf zählt pro Spur nach ihrer eigenen Länge. Mit % und !PRE baust du zum Beispiel „entweder dieser oder jener Schlag“.</p>
+<h3>Retrig (Menü TRIG)</h3>
+<ul>
+<li><b>RTRG (K3):</b> OFF, 2X, 3X, 4X, 6X oder 8X: so oft klingt der Schritt, gleichmäßig über seine Dauer verteilt.</li>
+<li><b>FADE (K4):</b> Mitte = gleich laut, links leiser werdend, rechts lauter werdend. Ganz links ist der letzte Schlag stumm. FADE geht erst, wenn RTRG eingestellt ist.</li>
+<li>Ein Retrig belegt einen der 40 Lock-Plätze, mit FADE zwei.</li>
+</ul>
+<p><b>Löschen:</b> Schritt halten und HOME drücken entfernt Locks, Bedingung und Retrig dieses Schritts; der Schritt bleibt. Einen gesetzten Schritt antippen löscht ihn mit allem.</p>
+
+<h2>Spuren kopieren und leeren</h2>
+<p>Alles hier geht nur bei <b>REC an</b>. Spurtasten sind die schwarzen Tasten 1–8.</p>
+<ul>
+<li><b>Spur im Muster kopieren:</b> die Spurtaste der Quelle halten und die Spurtaste des Ziels drücken. Das Ziel übernimmt Rhythmus, Länge, Locks, Bedingungen und den ganzen Klang. Meldung zum Beispiel „TRACK 3 &gt; 6 COPIED“.</li>
+<li><b>Spur leeren:</b> Spurtaste halten und HOME drücken. Schritte, Locks und Bedingungen werden gelöscht, Klang und Länge bleiben.</li>
+<li><b>Spur in ein anderes Muster übertragen:</b>
+<ol>
+<li>Spurtaste halten und SAVE drücken: „TRACK COPIED“. Gespeichert wird dabei nichts.</li>
+<li>Mit SEQ + weißer Taste das andere Muster laden.</li>
+<li>Ziel-Spurtaste halten und SEQ drücken: „PASTED TO TRACK n“.</li>
+<li>Mit SAVE speichern.</li>
+</ol></li>
+</ul>
+<p>Die gemerkte Spur bleibt bis zum Ausschalten oder zum nächsten Merken. Reichen die freien Plätze für Locks oder Bedingungen nicht, erscheint „NOT ALL FITTED“.</p>
+
+<h2>Die Menüs</h2>
+<p>Jede Zeile ist eine Menüseite, die Spalten sind die Regler K1–K4. In Klammern steht die MIDI-CC-Nummer, die denselben Wert einstellt.</p>
+<table>
+<tr><th>Taste</th><th>Seite</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th></tr>
+<tr><td>FX</td><td>1 DELAY</td><td>TIME (85)</td><td>FDBK (88)</td><td>PING (86)</td><td>VOL (92)</td></tr>
+<tr><td>FX</td><td>2 REVERB</td><td>PRE (24)</td><td>DEC (25)</td><td>TONE (27)</td><td>VOL (31)</td></tr>
+<tr><td>EDIT</td><td>1 FILTER</td><td>FREQ (74)</td><td>RESO (75)</td><td>TYPE (76)</td><td>ENV (77)</td></tr>
+<tr><td>EDIT</td><td>2 ENVELOPE</td><td>ATK (70)</td><td>DEC (71)</td><td>SUS (72)</td><td>REL (73)</td></tr>
+<tr><td>ENV</td><td>1 ENVELOPE</td><td>ATK (78)</td><td>HOLD (79)</td><td>DEC (80)</td><td>DRV (81)</td></tr>
+<tr><td>ENV</td><td>2 LEVEL</td><td>LEV (95)</td><td>PAN (10)</td><td>DEL (82)</td><td>REV (83)</td></tr>
+<tr><td>SEL</td><td>1 SAMPLE</td><td>TUNE (16)</td><td>PLAY (17)</td><td>BITS (18)</td><td>LEV (23)</td></tr>
+<tr><td>SEL</td><td>2 SLICE</td><td>STRT (20)</td><td>LEN (21)</td><td>LOOP (22)</td><td>SMPL (19)</td></tr>
+<tr><td>LFO</td><td>1 LFO</td><td>SPD (102)</td><td>WAVE (106)</td><td>DEST (105)</td><td>DEP (109)</td></tr>
+<tr><td>LFO</td><td>2 LFO MODE</td><td>MODE (108)</td><td>PHAS (107)</td><td>FADE (104)</td><td>–</td></tr>
+<tr><td>GLO</td><td>1 GLOBAL</td><td>CLK</td><td>S/S</td><td>MST</td><td>SWNG</td></tr>
+<tr><td>GLO</td><td>2 COMPR.</td><td>THR</td><td>RAT</td><td>ATK</td><td>REL</td></tr>
+<tr><td>GLO</td><td>3 COMPR. 2</td><td>GAIN</td><td>MIX</td><td>SC</td><td>–</td></tr>
+<tr><td>ARP</td><td>STEP</td><td>COND</td><td>VAL</td><td>RTRG</td><td>FADE</td></tr>
+</table>
+
+<h3>FX – Effekte (alle Spuren, MIDI-Kanal 9)</h3>
+<ul>
+<li>TIME: Delay-Zeit als Notenwert, 18 Stufen von der 1/32-Triole bis zur punktierten Ganzen. Wäre sie beim jetzigen Tempo länger als 2 Sekunden, wird sie halbiert; das zeigt die Anzeige.</li>
+<li>FDBK: Wiederholungen. PING: Ping-Pong links/rechts an oder aus. VOL: Lautstärke des Delays.</li>
+<li>PRE: Vorverzögerung des Halls. DEC: Länge des Halls. TONE: hell oder dunkel. VOL: Lautstärke des Halls.</li>
+<li>Wie viel jede Spur in Delay und Hall schickt, stellst du im Menü ENV, Seite 2, mit DEL und REV ein.</li>
+</ul>
+<h3>EDIT – Filter (Spur)</h3>
+<ul>
+<li>FREQ: Grenzfrequenz. RESO: Resonanz. TYPE: LP2, LP1, HP1, HP2, BP, BS oder PK.</li>
+<li>ENV: wie stark die Filter-Hüllkurve die Frequenz bewegt. Mitte = keine Wirkung, rechts öffnet, links schließt.</li>
+<li>Seite 2: Attack, Decay, Sustain und Release dieser Filter-Hüllkurve.</li>
+</ul>
+<h3>ENV – Lautstärke und Pegel (Spur)</h3>
+<ul>
+<li>ATK: Einschwingzeit, ganz links etwa 1 ms. HOLD: wie lange der volle Pegel gehalten wird; ganz rechts (NOTE) so lange die Note klingt. DEC: Ausklingzeit. DRV: Übersteuerung.</li>
+<li>LEV: Lautstärke der Spur. PAN: Stereo-Position. DEL / REV: Anteil an Delay und Hall.</li>
+</ul>
+<h3>SEL – Quelle (Spur)</h3>
+<ul>
+<li>TUNE: Tonhöhe in ganzen Halbtönen, −24 bis +24.</li>
+<li>PLAY: FWD (vorwärts), REV (rückwärts), LOOP (wiederholt, solange die Note klingt), R-LOOP.</li>
+<li>BITS: Bit-Reduktion, OFF oder 16 bis 2 Bit. LEV: Pegel des Samples selbst.</li>
+<li>STRT: wo im Sample es beginnt. LEN: wie viel vom Rest gespielt wird. LOOP: wo die Schleife wieder einsetzt (nur bei LOOP und R-LOOP). Darunter stehen Millisekunden.</li>
+<li>SMPL: Sample-Platz mit Name, spielt beim Drehen kurz an. Dasselbe macht PRESETS.</li>
+<li>Single-Cycle-Samples laufen immer als ganze Schwingung im Kreis; PLAY, STRT, LEN und LOOP wirken dort nicht.</li>
+</ul>
+<h3>LFO (Spur)</h3>
+<ul>
+<li>SPD: Tempo als Notenwert, synchron zur Clock, von 1/64 bis 32 Takte, auch Triolen. Darunter steht die Dauer einer Schwingung.</li>
+<li>WAVE: TRI, SIN, SQR, SAW, EXP, RMP, RND.</li>
+<li>DEST: PITCH, FILTER, RESO, VOL, PAN, DELAY, REVERB, START, BITS. START wirkt nur beim Anschlag.</li>
+<li>DEP: Tiefe, Mitte = 0. Bei PITCH bedeutet voller Ausschlag eine Oktave.</li>
+<li>MODE: FREE (läuft immer), TRIG (startet bei jeder Note neu), HOLD (hält pro Note einen Wert), ONCE (eine Schwingung pro Note), HALF (eine halbe).</li>
+<li>PHAS: Startpunkt in Grad. FADE: links einblenden, rechts ausblenden, ganz außen über 8 Schwingungen.</li>
+</ul>
+<h3>GLO – Global und Kompressor (Gerät; Swing: Muster)</h3>
+<ul>
+<li>CLK: MIDI-Clock über USB senden, ON oder OFF. S/S: Start und Stop senden, unabhängig davon.</li>
+<li>MST: Gesamtlautstärke, 100 = normal. SWNG: Swing 50–80 %.</li>
+<li>THR: Grenze, ab der der Kompressor eingreift, −40 bis 0 dB. 0 dB heißt praktisch aus.</li>
+<li>RAT: 2:1, 4:1, 8:1 oder MAX. ATK: 0,1–100 ms. REL: 10 ms bis 2 s.</li>
+<li>GAIN: Aufholen bis +20 dB. MIX: Anteil des komprimierten Signals.</li>
+<li>SC: Sidechain, OFF oder Spur 1–8. Dann steuert diese Spur den Kompressor, zum Beispiel die Kick, und der Rest „pumpt“ im Takt.</li>
+<li>Auf den Kompressor-Seiten zeigt unten ein Balken, wie viel er gerade absenkt.</li>
+</ul>
+<h3>ARP – TRIG (Schritt)</h3>
+<p>Bedingung und Retrig, siehe „Locks, Bedingungen und Retrig“.</p>
+
+<h2>Eigene Samples mit der Sample-Werkstatt</h2>
+<p>Eigene Samples bringst du mit der Seite <b>Sample-Werkstatt</b> (auf der Projektseite) in Chrome oder Edge auf den FM-1. Ohne eigene Samples spielen 8 eingebaute Testklänge.</p>
+<ol>
+<li>„Mit dem FM-1 verbinden“ klicken.</li>
+<li>WAV-, AIFF-, MP3- oder FLAC-Dateien in das Feld ziehen, bis zu 127 Stück.
+<ul>
+<li>Pro Sample wählst du 16 Bit (beste Qualität) oder 4 Bit (etwa ein Viertel des Platzes, hörbar rauer).</li>
+<li>▶ spielt das Sample so, wie es auf dem FM-1 klingt. Mit ↑ ↓ änderst du die Reihenfolge, ✕ entfernt.</li>
+<li>Eine einzelne Schwingung erkennt die Seite als Single Cycle, loopt sie sauber und stimmt sie so, dass Note 60 ein C4 ist.</li>
+</ul></li>
+<li>„Auf den FM-1 übertragen“ klicken. Die Anzeige darunter sagt, wie viel Platz noch frei ist.</li>
+</ol>
+<p>Platz: 256 KB für Klänge; bei 22 kHz etwa 5,9 Sekunden in 16 Bit oder etwa 23 Sekunden in 4 Bit, beliebig gemischt. „Bank als Datei sichern“ und „Bank-Datei öffnen“ speichern und laden eine Zusammenstellung auf dem Rechner.</p>
+<p>Platz 1 spielt anfangs auf Spur 1, Platz 2 auf Spur 2 und so weiter. Am FM-1 wählst du das Sample jeder Spur mit PRESETS oder im Menü SEL mit SMPL.</p>
+
+<h2>MIDI</h2>
+<p>Der FM-1 empfängt MIDI über USB und die TRS-Buchse und sendet über USB. Für andere Geräte ohne Rechner braucht es einen USB-MIDI-Host.</p>
+<table>
+<tr><th style="width:15%">Kanal</th><th>Wirkung</th></tr>
+<tr><td>1–8</td><td>Spur 1–8: Noten spielen die Spur (Note 60 = Originalhöhe), CCs stellen ihren Klang ein</td></tr>
+<tr><td>9</td><td>Effekte: Delay CC 85–92, Hall CC 24–31</td></tr>
+<tr><td>10</td><td>Auto-Kanal: spielt die gewählte Spur chromatisch</td></tr>
+</table>
+<p>Die CC-Nummern sind die des Digitakt; die wichtigsten stehen in der Menü-Tabelle in Klammern. Werte eines Controllers gelten sofort für die Spur; bei der Live-Aufnahme werden sie zu Locks. Die vollständige Liste steht in der MIDI-Implementationstabelle.</p>
+<p><b>Clock:</b> Der FM-1 ist Taktgeber. Er sendet 24 Clock-Impulse pro Viertel sowie Start und Stop über USB. Beides lässt sich im Menü GLO getrennt abschalten (CLK, S/S). Die Clock läuft auch im Stand weiter und bleibt bei Swing gleichmäßig. Eine empfangene Clock wird nicht beachtet.</p>
+
+<h2 class="page">Kurzübersicht</h2>
+<table>
+<tr><th>Was</th><th>Wie</th><th style="width:14%">REC</th></tr>
+<tr><td>Start / Stop</td><td>PLAY</td><td></td></tr>
+<tr><td>Tempo</td><td>ALGO drehen</td><td></td></tr>
+<tr><td>Spur wählen</td><td>SELECT drehen oder Spurtaste</td><td></td></tr>
+<tr><td>Sample wählen</td><td>PRESETS drehen</td><td></td></tr>
+<tr><td>Spur spielen</td><td>weiße Taste 1–8</td><td></td></tr>
+<tr><td>Spur stumm an / aus</td><td>weiße Taste 9–16</td><td>aus</td></tr>
+<tr><td>Menü öffnen / Seite weiter</td><td>Menütaste</td><td></td></tr>
+<tr><td>Menü schließen</td><td>HOME</td><td></td></tr>
+<tr><td>Schritte eingeben</td><td>REC, dann weiße Tasten</td><td></td></tr>
+<tr><td>Live-Aufnahme</td><td>REC halten + PLAY</td><td></td></tr>
+<tr><td>Live: Spur löschen, während sie läuft</td><td>Spurtaste halten</td><td>live</td></tr>
+<tr><td>Spurlänge</td><td>OCT− halten + weiße Taste</td><td></td></tr>
+<tr><td>Musterlänge</td><td>OCT+ halten + weiße Taste</td><td></td></tr>
+<tr><td>Muster speichern (aktueller Platz)</td><td>SAVE kurz</td><td></td></tr>
+<tr><td>Muster auf Platz speichern</td><td>SAVE halten + weiße Taste</td><td></td></tr>
+<tr><td>Muster laden</td><td>SEQ halten + weiße Taste</td><td></td></tr>
+<tr><td>Lock setzen</td><td>Schritt halten + K1–K4 im Spur-Menü</td><td>an</td></tr>
+<tr><td>Sample-Lock</td><td>Schritt halten + PRESETS</td><td>an</td></tr>
+<tr><td>Bedingung / Retrig</td><td>ARP, Schritt halten + K1–K4</td><td>an</td></tr>
+<tr><td>Locks eines Schritts löschen</td><td>Schritt halten + HOME</td><td>an</td></tr>
+<tr><td>Schritt löschen</td><td>gesetzten Schritt antippen</td><td>an</td></tr>
+<tr><td>Spur kopieren</td><td>Spurtaste Quelle halten + Spurtaste Ziel</td><td>an</td></tr>
+<tr><td>Spur leeren</td><td>Spurtaste halten + HOME</td><td>an</td></tr>
+<tr><td>Spur merken (Zwischenablage)</td><td>Spurtaste halten + SAVE</td><td>an</td></tr>
+<tr><td>Spur einfügen</td><td>Spurtaste halten + SEQ</td><td>an</td></tr>
+</table>
+
+<p class="note">AmperBeats ist freie Software unter MPL-2.0, gebaut auf fm1-base von Charles Vestal und Mitwirkenden und auf felucca-bsp, aus Felucca von Leo Kuroshita (Hügelton Instruments). Quelltext: github.com/Zedehzedeh/AmperBeats. M-VAVE und FM-1 sind Marken ihrer Inhaber; Elektron und Digitakt sind Marken von Elektron Music Machines. AmperBeats steht in keiner Verbindung zu M-VAVE oder Elektron.</p>
+</body></html>

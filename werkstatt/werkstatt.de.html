@@ -269,7 +269,7 @@ function render() {
   $("#meter").classList.toggle("full", full);
   $("#meter > div").style.width = Math.min(100, 100 * used / ROOM) + "%";
   const free = ROOM - used;
-  $("#memtext").textContent = `${fmtKB(used)} von ${fmtKB(ROOM)} belegt · ${items.length} Samples · ` +
+  $("#memtext").textContent = `${fmtKB(used - HEAD)} von ${fmtKB(ROOM - HEAD)} belegt · ${items.length} Samples · ` +
     (free >= 0 ? `noch frei: ${fmtKB(free)} (etwa ${(free / 2 / RATE22).toFixed(1).replace(".", ",")} s in 16 Bit, ${(free / 132 * 256 / RATE22).toFixed(1).replace(".", ",")} s in 4 Bit)`
                : `zu viel: ${fmtKB(-free)} – entferne Samples oder wähle 4 Bit`);
   $("#send").disabled = !conn || full || fileIndex < 0;

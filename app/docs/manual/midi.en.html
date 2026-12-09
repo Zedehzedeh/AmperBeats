@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AmperBeats MIDI Implementation</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 14mm 15mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.6pt; color: #111; }
+h1 { font-size: 16pt; margin: 0 0 1mm 0; }
+.sub { color: #555; margin-bottom: 5mm; }
+h2 { font-size: 11.5pt; margin: 6mm 0 2mm 0; border-bottom: 1.2pt solid #111; padding-bottom: 1mm; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.6pt solid #999; padding: 1.4mm 2mm; text-align: left; vertical-align: top; }
+th { background: #e8e8e8; font-weight: bold; }
+td.c { text-align: center; white-space: nowrap; }
+td.n { white-space: nowrap; font-weight: bold; }
+.legend { margin-top: 3mm; color: #333; font-size: 8.8pt; }
+.page2 { page-break-before: always; }
+.cols { display: flex; gap: 6mm; }
+.cols > div { flex: 1; }
+.no { color: #777; }
+.page2 { font-size: 8.9pt; }
+.page2 th, .page2 td { padding: 0.9mm 1.6mm; }
+.page2 h2 { margin: 4mm 0 1.5mm 0; }
+.page2 .sub { margin-bottom: 3mm; }
+</style></head><body>
+<h1>AmperBeats 1.0 – MIDI Implementation Chart</h1>
+<div class="sub">Firmware for the M-VAVE FM-1 · by Ambrosius Amper · ✓ = yes, – = no</div>
+
+<table>
+<tr><th style="width:22%">Function</th><th style="width:13%">Transmitted</th><th style="width:13%">Recognised</th><th>Remarks</th></tr>
+<tr><td>Ports</td><td class="c">USB</td><td class="c">USB, TRS</td><td>Sends over USB only.</td></tr>
+<tr><td>Channels</td><td class="c">–</td><td class="c">1–10</td><td>1–8: tracks 1–8 · 9: effects · 10: auto channel (the selected track). Channels 11–16 are ignored.</td></tr>
+<tr><td>Mode</td><td class="c">–</td><td class="c">Omni off</td><td>Each track is monophonic; a new note replaces the previous one.</td></tr>
+<tr><td>Note number</td><td class="c">–</td><td class="c">0–127</td><td>Note 60 = the sample's original pitch, each semitone one semitone higher or lower. Channel 9: no notes.</td></tr>
+<tr><td>Velocity Note On</td><td class="c">–</td><td class="c">✓</td><td>Sets the volume of the hit.</td></tr>
+<tr><td>Velocity Note Off</td><td class="c">–</td><td class="c">–</td><td>Note off and note on with velocity 0 end the note; the value is not used.</td></tr>
+<tr><td>Aftertouch (key / channel)</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Pitch Bend</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Control Change</td><td class="c">–</td><td class="c">✓</td><td>Channels 1–8 and 9, numbers as on the Elektron Digitakt (page 2). Channel 10: no CCs.</td></tr>
+<tr><td>Program Change</td><td class="c">–</td><td class="c">–</td><td>Patterns are changed on the device (SEQ + key).</td></tr>
+<tr><td>System Exclusive</td><td class="c">✓</td><td class="c">✓</td><td>Only for the installer and the Sample Workshop.</td></tr>
+<tr><td>Song Position / Song Select</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Tune Request</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Clock (F8)</td><td class="c">✓</td><td class="c">–</td><td>24 pulses per quarter note, runs while stopped too, stays even with swing. Can be switched off: GLO → CLK. A received clock is ignored; the FM-1 is always the clock master.</td></tr>
+<tr><td>Start (FA) / Stop (FC)</td><td class="c">✓</td><td class="c">–</td><td>With PLAY. Can be switched off separately from the clock: GLO → S/S.</td></tr>
+<tr><td>Continue (FB)</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Active Sensing</td><td class="c">–</td><td class="c">–</td><td>Ignored.</td></tr>
+<tr><td>All Notes Off / Local / Reset</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Sending notes and CCs</td><td class="c">–</td><td class="c"></td><td>The sequencer plays its own tracks only; it sends no notes or CCs.</td></tr>
+</table>
+
+<h2>Settings made on the device only</h2>
+<div>Menu GLO (clock, start/stop, master, swing, compressor), loading and saving patterns, track and pattern length, locks, conditions and retrigs. These have no MIDI number.</div>
+
+<div class="page2">
+<h1>Control Change</h1>
+<div class="sub">Values 0–127. “Centre 64” means 64 is neutral. With “n steps”, 0–127 is divided evenly.</div>
+<div class="cols">
+<div>
+<h2 style="margin-top:0">Channels 1–8: tracks</h2>
+<table>
+<tr><th style="width:12%">CC</th><th>Parameter</th></tr>
+<tr><td class="n">7</td><td>Track volume (acts on top of 95)</td></tr>
+<tr><td class="n">10</td><td>Pan, centre 64</td></tr>
+<tr><td class="n">16</td><td>Pitch ±24 semitones, centre 64</td></tr>
+<tr><td class="n">17</td><td>Play mode, 4 steps: FWD, REV, LOOP, R-LOOP</td></tr>
+<tr><td class="n">18</td><td>Bit reduction: 0 = OFF, else 16 down to 2 bits</td></tr>
+<tr><td class="n">19</td><td>Sample slot, 0 = slot 1</td></tr>
+<tr><td class="n">20</td><td>Sample start</td></tr>
+<tr><td class="n">21</td><td>Sample length</td></tr>
+<tr><td class="n">22</td><td>Loop point</td></tr>
+<tr><td class="n">23</td><td>Sample level</td></tr>
+<tr><td class="n">70</td><td>Filter envelope attack</td></tr>
+<tr><td class="n">71</td><td>Filter envelope decay</td></tr>
+<tr><td class="n">72</td><td>Filter envelope sustain</td></tr>
+<tr><td class="n">73</td><td>Filter envelope release</td></tr>
+<tr><td class="n">74</td><td>Filter cutoff</td></tr>
+<tr><td class="n">75</td><td>Resonance</td></tr>
+<tr><td class="n">76</td><td>Filter type, 7 steps: LP2 LP1 HP1 HP2 BP BS PK</td></tr>
+<tr><td class="n">77</td><td>Filter envelope depth, centre 64</td></tr>
+<tr><td class="n">78</td><td>Amp Attack</td></tr>
+<tr><td class="n">79</td><td>Amp hold, 127 = as long as the note sounds</td></tr>
+<tr><td class="n">80</td><td>Amp Decay</td></tr>
+<tr><td class="n">81</td><td>Overdrive</td></tr>
+<tr><td class="n">82</td><td>Delay send</td></tr>
+<tr><td class="n">83</td><td>Reverb send</td></tr>
+<tr><td class="n">95</td><td>Amp volume</td></tr>
+<tr><td class="n">102</td><td>LFO speed, 16 note values (1/64 … 32 bars)</td></tr>
+<tr><td class="n">104</td><td>LFO fade, centre 64 = off</td></tr>
+<tr><td class="n">105</td><td>LFO destination, 9 steps: PITCH, FILTER, RESO, VOL, PAN, DELAY, REVERB, START, BITS</td></tr>
+<tr><td class="n">106</td><td>LFO wave, 7 steps: TRI, SIN, SQR, SAW, EXP, RMP, RND</td></tr>
+<tr><td class="n">107</td><td>LFO start phase</td></tr>
+<tr><td class="n">108</td><td>LFO mode, 5 steps: FREE, TRIG, HOLD, ONCE, HALF</td></tr>
+<tr><td class="n">109</td><td>LFO depth, centre 64</td></tr>
+</table>
+<div class="legend">Saved in the pattern, without effect on the sound: 3, 4, 5, 13, 14, 61, 63, 84–88, 94, 103, 110, 112–119.</div>
+</div>
+<div>
+<h2 style="margin-top:0">Channel 9: effects</h2>
+<table>
+<tr><th style="width:12%">CC</th><th>Parameter</th></tr>
+<tr><td class="n">24</td><td>Reverb: pre-delay</td></tr>
+<tr><td class="n">25</td><td>Reverb: length</td></tr>
+<tr><td class="n">26</td><td>Reverb: damping</td></tr>
+<tr><td class="n">27</td><td>Reverb: tone (bright/dark)</td></tr>
+<tr><td class="n">28</td><td>Reverb: high-pass</td></tr>
+<tr><td class="n">29</td><td>Reverb: low-pass</td></tr>
+<tr><td class="n">30</td><td class="no">no effect</td></tr>
+<tr><td class="n">31</td><td>Reverb: volume</td></tr>
+<tr><td class="n">85</td><td>Delay: time. Digitakt value in 128th notes, rounded to the nearest of the 18 note values</td></tr>
+<tr><td class="n">86</td><td>Delay: ping-pong, on from 64</td></tr>
+<tr><td class="n">87</td><td>Delay: stereo width</td></tr>
+<tr><td class="n">88</td><td>Delay: Feedback</td></tr>
+<tr><td class="n">89</td><td>Delay: high-pass</td></tr>
+<tr><td class="n">90</td><td>Delay: low-pass</td></tr>
+<tr><td class="n">91</td><td>Delay: send to reverb</td></tr>
+<tr><td class="n">92</td><td>Delay: volume</td></tr>
+</table>
+<div class="legend">The effects are shared by all tracks. How much each track sends is set by CC 82 and 83 on its own channel.</div>
+
+
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,122 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>AmperBeats MIDI-Implementation</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 14mm 15mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.6pt; color: #111; }
+h1 { font-size: 16pt; margin: 0 0 1mm 0; }
+.sub { color: #555; margin-bottom: 5mm; }
+h2 { font-size: 11.5pt; margin: 6mm 0 2mm 0; border-bottom: 1.2pt solid #111; padding-bottom: 1mm; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.6pt solid #999; padding: 1.4mm 2mm; text-align: left; vertical-align: top; }
+th { background: #e8e8e8; font-weight: bold; }
+td.c { text-align: center; white-space: nowrap; }
+td.n { white-space: nowrap; font-weight: bold; }
+.legend { margin-top: 3mm; color: #333; font-size: 8.8pt; }
+.page2 { page-break-before: always; }
+.cols { display: flex; gap: 6mm; }
+.cols > div { flex: 1; }
+.no { color: #777; }
+.page2 { font-size: 8.9pt; }
+.page2 th, .page2 td { padding: 0.9mm 1.6mm; }
+.page2 h2 { margin: 4mm 0 1.5mm 0; }
+.page2 .sub { margin-bottom: 3mm; }
+</style></head><body>
+<h1>AmperBeats 1.0 – MIDI-Implementationstabelle</h1>
+<div class="sub">Firmware für den M-VAVE FM-1 · von Ambrosius Amper · ✓ = ja, – = nein</div>
+
+<table>
+<tr><th style="width:22%">Funktion</th><th style="width:13%">Gesendet</th><th style="width:13%">Empfangen</th><th>Bemerkung</th></tr>
+<tr><td>Anschlüsse</td><td class="c">USB</td><td class="c">USB, TRS</td><td>Gesendet wird nur über USB.</td></tr>
+<tr><td>Kanäle</td><td class="c">–</td><td class="c">1–10</td><td>1–8: Spur 1–8 · 9: Effekte · 10: Auto-Kanal (die gewählte Spur). Kanäle 11–16 werden nicht beachtet.</td></tr>
+<tr><td>Mode</td><td class="c">–</td><td class="c">Omni aus</td><td>Jede Spur spielt einstimmig; eine neue Note löst die vorige ab.</td></tr>
+<tr><td>Notennummer</td><td class="c">–</td><td class="c">0–127</td><td>Note 60 = Originaltonhöhe des Samples, je Halbton ein Halbton höher oder tiefer. Kanal 9: keine Noten.</td></tr>
+<tr><td>Velocity Note On</td><td class="c">–</td><td class="c">✓</td><td>Bestimmt die Lautstärke des Anschlags.</td></tr>
+<tr><td>Velocity Note Off</td><td class="c">–</td><td class="c">–</td><td>Note Off und Note On mit Velocity 0 beenden die Note; ihr Wert wird nicht ausgewertet.</td></tr>
+<tr><td>Aftertouch (Taste / Kanal)</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Pitch Bend</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Control Change</td><td class="c">–</td><td class="c">✓</td><td>Kanäle 1–8 und 9, Nummern wie beim Elektron Digitakt (Seite 2). Kanal 10: keine CCs.</td></tr>
+<tr><td>Program Change</td><td class="c">–</td><td class="c">–</td><td>Muster werden am Gerät gewechselt (SEQ + Taste).</td></tr>
+<tr><td>System Exclusive</td><td class="c">✓</td><td class="c">✓</td><td>Nur für den Installer und die Sample-Werkstatt.</td></tr>
+<tr><td>Song Position / Song Select</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Tune Request</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Clock (F8)</td><td class="c">✓</td><td class="c">–</td><td>24 Impulse pro Viertel, läuft auch im Stand, bleibt bei Swing gleichmäßig. Abschaltbar: GLO → CLK. Empfangene Clock wird nicht beachtet; der FM-1 ist immer Taktgeber.</td></tr>
+<tr><td>Start (FA) / Stop (FC)</td><td class="c">✓</td><td class="c">–</td><td>Mit PLAY. Abschaltbar, unabhängig von der Clock: GLO → S/S.</td></tr>
+<tr><td>Continue (FB)</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Active Sensing</td><td class="c">–</td><td class="c">–</td><td>Wird ignoriert.</td></tr>
+<tr><td>All Notes Off / Local / Reset</td><td class="c">–</td><td class="c">–</td><td></td></tr>
+<tr><td>Noten und CCs senden</td><td class="c">–</td><td class="c"></td><td>Der Sequencer spielt nur die eigenen Spuren; er sendet keine Noten oder CCs nach außen.</td></tr>
+</table>
+
+<h2>Einstellungen, die nur am Gerät gehen</h2>
+<div>Menü GLO (Clock, Start/Stop, Master, Swing, Kompressor), Muster laden und speichern, Spur- und Musterlänge, Locks, Bedingungen und Retrig. Diese Werte haben keine MIDI-Nummer.</div>
+
+<div class="page2">
+<h1>Control Change</h1>
+<div class="sub">Werte 0–127. „Mitte 64“ heißt: 64 ist neutral. Bei „n Stufen“ ist der Bereich 0–127 gleichmäßig aufgeteilt.</div>
+<div class="cols">
+<div>
+<h2 style="margin-top:0">Kanäle 1–8: Spuren</h2>
+<table>
+<tr><th style="width:12%">CC</th><th>Parameter</th></tr>
+<tr><td class="n">7</td><td>Spur-Lautstärke (wirkt zusätzlich zu 95)</td></tr>
+<tr><td class="n">10</td><td>Panorama, Mitte 64</td></tr>
+<tr><td class="n">16</td><td>Tonhöhe ±24 Halbtöne, Mitte 64</td></tr>
+<tr><td class="n">17</td><td>Abspielart, 4 Stufen: FWD, REV, LOOP, R-LOOP</td></tr>
+<tr><td class="n">18</td><td>Bit-Reduktion: 0 = OFF, sonst 16 bis 2 Bit</td></tr>
+<tr><td class="n">19</td><td>Sample-Platz, 0 = Platz 1</td></tr>
+<tr><td class="n">20</td><td>Sample-Start</td></tr>
+<tr><td class="n">21</td><td>Sample-Länge</td></tr>
+<tr><td class="n">22</td><td>Loop-Punkt</td></tr>
+<tr><td class="n">23</td><td>Sample-Pegel</td></tr>
+<tr><td class="n">70</td><td>Filter-Hüllkurve Attack</td></tr>
+<tr><td class="n">71</td><td>Filter-Hüllkurve Decay</td></tr>
+<tr><td class="n">72</td><td>Filter-Hüllkurve Sustain</td></tr>
+<tr><td class="n">73</td><td>Filter-Hüllkurve Release</td></tr>
+<tr><td class="n">74</td><td>Filterfrequenz</td></tr>
+<tr><td class="n">75</td><td>Resonanz</td></tr>
+<tr><td class="n">76</td><td>Filtertyp, 7 Stufen: LP2 LP1 HP1 HP2 BP BS PK</td></tr>
+<tr><td class="n">77</td><td>Hüllkurventiefe des Filters, Mitte 64</td></tr>
+<tr><td class="n">78</td><td>Amp Attack</td></tr>
+<tr><td class="n">79</td><td>Amp Hold, 127 = solange die Note klingt</td></tr>
+<tr><td class="n">80</td><td>Amp Decay</td></tr>
+<tr><td class="n">81</td><td>Übersteuerung (Drive)</td></tr>
+<tr><td class="n">82</td><td>Anteil zum Delay</td></tr>
+<tr><td class="n">83</td><td>Anteil zum Hall</td></tr>
+<tr><td class="n">95</td><td>Amp-Lautstärke</td></tr>
+<tr><td class="n">102</td><td>LFO-Tempo, 16 Notenwerte (1/64 … 32 Takte)</td></tr>
+<tr><td class="n">104</td><td>LFO-Fade, Mitte 64 = aus</td></tr>
+<tr><td class="n">105</td><td>LFO-Ziel, 9 Stufen: PITCH, FILTER, RESO, VOL, PAN, DELAY, REVERB, START, BITS</td></tr>
+<tr><td class="n">106</td><td>LFO-Welle, 7 Stufen: TRI, SIN, SQR, SAW, EXP, RMP, RND</td></tr>
+<tr><td class="n">107</td><td>LFO-Startphase</td></tr>
+<tr><td class="n">108</td><td>LFO-Modus, 5 Stufen: FREE, TRIG, HOLD, ONCE, HALF</td></tr>
+<tr><td class="n">109</td><td>LFO-Tiefe, Mitte 64</td></tr>
+</table>
+<div class="legend">Ohne Klangwirkung, aber im Muster gespeichert: 3, 4, 5, 13, 14, 61, 63, 84–88, 94, 103, 110, 112–119.</div>
+</div>
+<div>
+<h2 style="margin-top:0">Kanal 9: Effekte</h2>
+<table>
+<tr><th style="width:12%">CC</th><th>Parameter</th></tr>
+<tr><td class="n">24</td><td>Hall: Vorverzögerung</td></tr>
+<tr><td class="n">25</td><td>Hall: Länge</td></tr>
+<tr><td class="n">26</td><td>Hall: Dämpfung</td></tr>
+<tr><td class="n">27</td><td>Hall: Klang (hell/dunkel)</td></tr>
+<tr><td class="n">28</td><td>Hall: Hochpass</td></tr>
+<tr><td class="n">29</td><td>Hall: Tiefpass</td></tr>
+<tr><td class="n">30</td><td class="no">ohne Wirkung</td></tr>
+<tr><td class="n">31</td><td>Hall: Lautstärke</td></tr>
+<tr><td class="n">85</td><td>Delay: Zeit. Digitakt-Wert in 128stel-Noten, wird auf den nächsten der 18 Notenwerte gerundet</td></tr>
+<tr><td class="n">86</td><td>Delay: Ping-Pong, ab 64 an</td></tr>
+<tr><td class="n">87</td><td>Delay: Stereobreite</td></tr>
+<tr><td class="n">88</td><td>Delay: Feedback</td></tr>
+<tr><td class="n">89</td><td>Delay: Hochpass</td></tr>
+<tr><td class="n">90</td><td>Delay: Tiefpass</td></tr>
+<tr><td class="n">91</td><td>Delay: Anteil zum Hall</td></tr>
+<tr><td class="n">92</td><td>Delay: Lautstärke</td></tr>
+</table>
+<div class="legend">Die Effekte gelten für alle Spuren gemeinsam. Wie viel jede Spur hineinschickt, steuern CC 82 und 83 auf ihrem eigenen Kanal.</div>
+
+
+</div>
+</div>
+</div>
+</body></html>
