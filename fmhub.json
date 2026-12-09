@@ -10,5 +10,6 @@
   "cheat": "https://zedehzedeh.github.io/AmperBeats/manual/AmperBeats-Manual-EN.pdf",
   "image": "app/docs/img/card.png",
   "color": "#F27848",
-  "sounds": "own"
+  "sounds": "own",
+  "verify": "hub-1f8f41e7"
 }
