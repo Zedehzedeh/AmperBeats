@@ -1,0 +1,65 @@
+# Spur kopieren (mit Klang) und leeren
+wait 600
+midi TRS B2 4A 30
+midi TRS B2 50 20
+expect seq2 21845
+tap REC
+wait 20
+key 5 down
+wait 20
+key 5 up
+wait 20
+expect sel 2
+press OCT-
+wait 20
+key 14 down
+wait 20
+key 14 up
+release OCT-
+wait 20
+expect tlen2 9
+tap EDIT
+wait 20
+key 0 down
+wait 20
+turn K1 -10
+wait 20
+key 0 up
+tap ARP
+wait 20
+key 2 down
+wait 20
+turn K1 1
+wait 20
+key 2 up
+wait 20
+expect nlock 1
+expect ncond 1
+# Spur 3 halten, Spur 6 druecken
+key 5 down
+wait 20
+key 13 down
+wait 20
+key 13 up
+key 5 up
+wait 20
+expect sel 5
+expect seq5 21847
+expect tlen5 9
+expect cc5_74 48
+expect cc5_80 32
+expect cc5_19 2
+expect nlock 2
+expect ncond 2
+shot copy.png
+# Spur 6 halten + HOME: leer
+key 13 down
+wait 20
+tap HOME
+wait 20
+key 13 up
+wait 20
+expect seq5 0
+expect nlock 1
+expect ncond 1
+expect seq2 21847

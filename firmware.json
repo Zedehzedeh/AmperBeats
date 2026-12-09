@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "amperbeats",
+  "name": "AmperBeats",
+  "author": "Ambrosius Amper",
+  "license": "MPL-2.0",
+  "tagline": "an 8-track sample groovebox for the FM-1",
+  "description": "An 8-track sample groovebox inspired by the Elektron Digitakt: a 16-step sequencer with parameter locks, trig conditions, retrigs, per-track lengths and swing; filter, envelopes and LFO per track; delay, reverb and a master compressor with sidechain; your own samples; Digitakt MIDI CC numbers; sends MIDI clock over USB.",
+  "tags": ["groovebox", "sampler", "sequencer", "drum-machine"],
+  "install": "https://thefirmwarehub.com/",
+  "site": "https://zedehzedeh.github.io/AmperBeats/",
+  "source": "https://github.com/Zedehzedeh/AmperBeats",
+  "screenshot": "app/docs/img/card.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  },
+  "credits": "Built on fm1-base by Charles Vestal and contributors, and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+}

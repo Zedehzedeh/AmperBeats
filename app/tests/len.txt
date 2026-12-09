@@ -1,0 +1,44 @@
+wait 600
+midi TRS B1 5F 00
+midi TRS B2 5F 00
+midi TRS B3 5F 00
+midi TRS B4 5F 00
+midi TRS B5 5F 00
+midi TRS B6 5F 00
+midi TRS B7 5F 00
+midi TRS B0 50 14
+midi TRS B0 4F 00
+press OCT-
+wait 20
+key 7 down
+wait 20
+key 7 up
+release OCT-
+wait 20
+expect tlen0 5
+press OCT+
+wait 20
+key 19 down
+wait 20
+key 19 up
+wait 20
+shot len_hold.png
+release OCT+
+wait 20
+expect mlen 12
+expect seq0 4369
+wav len.wav
+tap PLAY
+wait 3050
+shot len_grid.png
+tap PLAY
+wavstop
+tap SAVE
+wait 100
+flash_dump /tmp/len/f.bin
+flash_load /tmp/len/f.bin
+reboot
+wait 600
+expect tlen0 5
+expect mlen 12
+expect tlen1 16

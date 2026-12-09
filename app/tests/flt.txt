@@ -1,0 +1,44 @@
+# Menue FILTER (EDIT) fuer die gewaehlte Spur
+wait 600
+key 3 down
+wait 20
+key 3 up
+wait 20
+expect sel 1
+tap EDIT
+wait 30
+expect menu 2
+expect page 0
+turn K1 -40
+wait 30
+expect cc1_74 87
+turn K3 1
+wait 30
+expect cc1_76 27
+turn K3 10
+wait 30
+expect cc1_76 117
+turn K4 20
+wait 30
+expect cc1_77 84
+shot flt1.png
+tap EDIT
+wait 30
+expect page 1
+turn K2 -20
+wait 30
+expect cc1_71 44
+shot flt2.png
+# Spur 1 bleibt unberuehrt
+expect cc0_74 127
+# anderes Menue: FX, und zurueck: Seite gemerkt
+tap FX
+wait 30
+expect menu 1
+tap EDIT
+wait 30
+expect menu 2
+expect page 1
+tap HOME
+wait 30
+expect menu 0

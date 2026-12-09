@@ -1,0 +1,59 @@
+wait 600
+midi TRS B1 5F 00
+midi TRS B2 5F 00
+midi TRS B3 5F 00
+midi TRS B4 5F 00
+midi TRS B5 5F 00
+midi TRS B6 5F 00
+midi TRS B7 5F 00
+midi TRS B0 50 14
+midi TRS B0 4F 00
+tap REC
+wait 20
+tap ARP
+wait 20
+expect menu 7
+key 0 down
+wait 20
+turn K1 2
+wait 20
+shot cd_menu.png
+key 0 up
+wait 20
+key 7 down
+wait 20
+turn K1 3
+wait 20
+key 7 up
+wait 20
+key 14 down
+wait 20
+turn K1 1
+wait 20
+key 14 up
+wait 20
+key 21 down
+wait 20
+turn K1 6
+wait 20
+key 21 up
+wait 20
+expect ncond 4
+expect seq0 4369
+tap REC
+tap HOME
+wait 20
+wav cd.wav
+tap PLAY
+wait 16020
+shot cd_grid.png
+tap PLAY
+wavstop
+wait 50
+tap SAVE
+wait 100
+flash_dump /tmp/cd/f.bin
+flash_load /tmp/cd/f.bin
+reboot
+wait 600
+expect ncond 4

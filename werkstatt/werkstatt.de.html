@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmperBeats Sample-Werkstatt</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e2e0da;
+  --accent: #e8743b; --accent-ink: #ffffff; --ok: #2f8f4e; --bad: #c0392b; --bar: #ece9e2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16161a; --panel: #1f1f24; --ink: #ececef; --muted: #9a9aa3; --line: #2e2e35;
+    --accent: #f08a4b; --accent-ink: #16161a; --ok: #5cc27e; --bad: #ff6b5e; --bar: #2a2a31;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16161a; --panel: #1f1f24; --ink: #ececef; --muted: #9a9aa3; --line: #2e2e35;
+  --accent: #f08a4b; --accent-ink: #16161a; --ok: #5cc27e; --bad: #ff6b5e; --bar: #2a2a31;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h1 b { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 20px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 16px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; }
+button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.status { color: var(--muted); }
+.status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+#drop { border: 2px dashed var(--line); border-radius: 12px; padding: 26px; text-align: center; color: var(--muted); cursor: pointer; }
+#drop.over { border-color: var(--accent); color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 13px; padding: 6px 6px; border-bottom: 1px solid var(--line); }
+td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.num { color: var(--muted); width: 34px; }
+input.name { font: inherit; font-family: ui-monospace, Menlo, monospace; width: 150px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-transform: uppercase; }
+select { font: inherit; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+td .icon { padding: 4px 9px; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 99px; background: var(--bar); color: var(--muted); }
+.tag.sc { background: var(--accent); color: var(--accent-ink); }
+.empty { color: var(--muted); text-align: center; padding: 18px; }
+.meter { height: 14px; background: var(--bar); border-radius: 99px; overflow: hidden; margin: 8px 0 6px; }
+.meter > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.meter.full > div { background: var(--bad); }
+.small { font-size: 13px; color: var(--muted); }
+.prog { height: 6px; background: var(--bar); border-radius: 99px; overflow: hidden; margin-top: 10px; display: none; }
+.prog > div { height: 100%; width: 0; background: var(--ok); }
+.tablewrap { overflow-x: auto; }
+@media (max-width: 640px) { input.name { width: 110px; } th.hide, td.hide { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1><b>AmperBeats</b> Sample-Werkstatt</h1>
+  <p class="sub">Eigene Samples für den FM-1 vorbereiten und übertragen. In Chrome öffnen, den FM-1 per USB anschließen.</p>
+
+  <section>
+    <h2>1 · Verbindung</h2>
+    <div class="row">
+      <button id="connect" class="primary">Mit dem FM-1 verbinden</button>
+      <span id="conn" class="status">Nicht verbunden.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Samples</h2>
+    <div id="drop">WAV-Dateien hier hineinziehen oder <u>klicken und auswählen</u><br><span class="small">auch AIFF, MP3, FLAC · bis zu 127 Samples</span></div>
+    <input id="file" type="file" accept="audio/*,.wav,.aif,.aiff" multiple hidden>
+    <div class="row" style="margin-top:12px">
+      <label><input id="norm" type="checkbox" checked> Lautstärke angleichen (auf volle Aussteuerung)</label>
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Nr.</th><th>Name</th><th>Art</th><th class="hide">Länge</th><th>Qualität</th><th class="hide">Größe</th><th></th></tr></thead>
+        <tbody id="list"><tr><td colspan="7" class="empty">Noch keine Samples.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="small">Platz 1 spielt am Anfang auf Spur 1, Platz 2 auf Spur 2 usw. Ein Single Cycle (eine einzelne Schwingung) wird automatisch erkannt, sauber geloopt und so gestimmt, dass Note 60 ein C4 ist.</p>
+  </section>
+
+  <section>
+    <h2>3 · Speicher und Übertragung</h2>
+    <div class="meter" id="meter"><div></div></div>
+    <div id="memtext" class="small">0 KB von 256 KB belegt</div>
+    <div class="row" style="margin-top:14px">
+      <button id="send" class="primary" disabled>Auf den FM-1 übertragen</button>
+      <button id="reload" disabled>Vom FM-1 neu laden</button>
+      <button id="save">Bank als Datei sichern</button>
+      <button id="open">Bank-Datei öffnen</button>
+      <input id="bankfile" type="file" accept=".fdsb" hidden>
+    </div>
+    <div class="prog" id="prog"><div></div></div>
+    <p id="msg" class="status" style="margin-bottom:0"></p>
+  </section>
+</main>
+
+<script>
+/*LIB*/
+
+// ------------------------------------------------------------------ die Bank
+const ROOM = 266240, HEAD = 4096, RATE22 = 22050, SC_N = 512, C4 = 261.6256, MAXN = 127, SC_MAX = 2048;
+const STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97,
+  107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796,
+  876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871,
+  5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623,
+  27086, 29794, 32767];
+const IDX = [-1, -1, -1, -1, 2, 4, 6, 8];
+function imaStep(pred, idx, nib) {
+  const st = STEP[idx]; let d = st >> 3;
+  if (nib & 4) d += st; if (nib & 2) d += st >> 1; if (nib & 1) d += st >> 2;
+  pred = nib & 8 ? pred - d : pred + d;
+  pred = Math.max(-32768, Math.min(32767, pred));
+  idx = Math.max(0, Math.min(88, idx + IDX[nib & 7]));
+  return [pred, idx];
+}
+function imaEncode(x) {                         // Int16Array -> Uint8Array (Bloecke zu 256 Werten, 132 Bytes)
+  const nb = Math.ceil(x.length / 256), out = new Uint8Array(132 * nb);
+  let idx = 0;
+  for (let b = 0; b < nb; b++) {
+    const o = 132 * b, at = (i) => (256 * b + i < x.length ? x[256 * b + i] : 0);
+    let pred = at(0);
+    out[o] = pred & 255; out[o + 1] = (pred >> 8) & 255; out[o + 2] = idx; out[o + 3] = 0;
+    for (let i = 1; i < 256; i++) {
+      let diff = at(i) - pred, nib = 0; const st = STEP[idx];
+      if (diff < 0) { nib = 8; diff = -diff; }
+      if (diff >= st) { nib |= 4; diff -= st; }
+      if (diff >= st >> 1) { nib |= 2; diff -= st >> 1; }
+      if (diff >= st >> 2) nib |= 1;
+      [pred, idx] = imaStep(pred, idx, nib);
+      out[o + 4 + ((i - 1) >> 1)] |= nib << (((i - 1) & 1) * 4);
+    }
+  }
+  return out;
+}
+function imaDecode(d, frames) {
+  const out = new Int16Array(frames);
+  for (let b = 0, k = 0; k < frames; b++) {
+    const o = 132 * b; let pred = (d[o] | d[o + 1] << 8) << 16 >> 16, idx = d[o + 2];
+    out[k++] = pred;
+    for (let i = 1; i < 256 && k < frames; i++) {
+      const nib = (d[o + 4 + ((i - 1) >> 1)] >> (((i - 1) & 1) * 4)) & 15;
+      [pred, idx] = imaStep(pred, idx, nib);
+      out[k++] = pred;
+    }
+  }
+  return out;
+}
+function encoded(it) {                          // die Bytes, wie sie in die Bank kommen
+  if (it.fmt === 1) return it.enc || (it.enc = imaEncode(it.pcm));
+  return new Uint8Array(it.pcm.buffer.slice(it.pcm.byteOffset, it.pcm.byteOffset + 2 * it.pcm.length));
+}
+const pad4 = (n) => (n + 3) & ~3;
+const bytesOf = (it) => pad4(it.fmt === 1 ? 132 * Math.ceil(it.pcm.length / 256) : 2 * it.pcm.length);
+function buildBank() {
+  let total = HEAD; for (const it of items) total += bytesOf(it);
+  const b = new Uint8Array(total), dv = new DataView(b.buffer);
+  b.set([0x46, 0x44, 0x53, 0x42]); dv.setUint16(4, 1, true); dv.setUint16(6, items.length, true); dv.setUint32(8, total, true);
+  let off = HEAD;
+  items.forEach((it, i) => {
+    const e = 16 + 32 * i, nm = it.name.slice(0, 12);
+    for (let k = 0; k < nm.length; k++) b[e + k] = nm.charCodeAt(k) & 0x7F;
+    dv.setUint32(e + 12, off, true); dv.setUint32(e + 16, it.pcm.length, true); dv.setUint32(e + 20, Math.round(it.rate), true);
+    b[e + 24] = it.fmt; b[e + 25] = it.kind === "sc" ? 1 : 0;
+    b.set(encoded(it), off); off += bytesOf(it);
+  });
+  dv.setUint32(12, crc32(b.subarray(16)) >>> 0, true);
+  return b;
+}
+function parseBank(b) {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  if (b.length < HEAD || dv.getUint32(0, true) !== 0x42534446) throw new Error("Das ist keine AmperBeats-Bank.");
+  const n = dv.getUint16(6, true), out = [];
+  for (let i = 0; i < n; i++) {
+    const e = 16 + 32 * i; let name = "";
+    for (let k = 0; k < 12 && b[e + k]; k++) name += String.fromCharCode(b[e + k]);
+    const off = dv.getUint32(e + 12, true), fr = dv.getUint32(e + 16, true), rate = dv.getUint32(e + 20, true), fmt = b[e + 24], sc = b[e + 25] & 1;
+    const it = { name, kind: sc ? "sc" : "sample", fmt, rate, src: null };
+    if (fmt === 1) { it.enc = b.slice(off, off + 132 * Math.ceil(fr / 256)); it.pcm = imaDecode(it.enc, fr); }
+    else { it.pcm = new Int16Array(b.slice(off, off + 2 * fr).buffer); it.enc = null; }
+    out.push(it);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------ umrechnen
+function cleanName(s) {
+  return s.replace(/\.[^.]+$/, "").toUpperCase().replace(/[ÄÖÜ]/g, (c) => ({ "Ä": "AE", "Ö": "OE", "Ü": "UE" })[c])
+    .replace(/ß/g, "SS").replace(/[^A-Z0-9 .\-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 12) || "SAMPLE";
+}
+function toInt16(f, normalize, fade) {
+  let peak = 0; for (const v of f) peak = Math.max(peak, Math.abs(v));
+  const g = normalize && peak > 1e-6 ? 0.95 / peak : 1, out = new Int16Array(f.length);
+  for (let i = 0; i < f.length; i++) {
+    let v = f[i] * g;
+    if (fade && i >= f.length - 64) v *= (f.length - 1 - i) / 63;
+    out[i] = Math.max(-32767, Math.min(32767, Math.round(v * 32767)));
+  }
+  return out;
+}
+async function resample(mono, rate) {           // -> Float32Array mit 22050 Hz
+  const n = Math.max(1, Math.ceil(mono.length * RATE22 / rate));
+  const ctx = new OfflineAudioContext(1, n, RATE22), buf = ctx.createBuffer(1, mono.length, rate);
+  buf.copyToChannel(mono, 0);
+  const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start();
+  return (await ctx.startRendering()).getChannelData(0).slice();
+}
+function singleCycle(x) {                       // eine Schwingung -> 512 Werte, bandbegrenzt (bis zur 255. Oberwelle)
+  const N = x.length, K = Math.min(Math.floor(N / 2), 255), y = new Float32Array(SC_N);
+  for (let k = 1; k <= K; k++) {
+    let a = 0, b = 0;
+    for (let n = 0; n < N; n++) { const w = 2 * Math.PI * k * n / N; a += x[n] * Math.cos(w); b += x[n] * Math.sin(w); }
+    a *= 2 / N; b *= 2 / N;
+    for (let m = 0; m < SC_N; m++) { const w = 2 * Math.PI * k * m / SC_N; y[m] += a * Math.cos(w) + b * Math.sin(w); }
+  }
+  return y;
+}
+async function convert(it) {                    // aus dem Original (it.src): pcm, rate
+  const norm = $("#norm").checked;
+  if (it.kind === "sc") { it.pcm = toInt16(singleCycle(it.src.data), norm, false); it.rate = C4 * SC_N; it.fmt = 0; }
+  else { it.pcm = toInt16(await resample(it.src.data, it.src.rate), norm, true); it.rate = RATE22; }
+  it.enc = null;
+}
+
+// ------------------------------------------------------------------ Liste
+const $ = (q) => document.querySelector(q);
+let items = [], conn = null, fileIndex = -1, player = null;
+function fmtKB(n) { return (n / 1024).toFixed(n < 10240 ? 1 : 0).replace(".", ",") + " KB"; }
+function fmtSec(it) {
+  if (it.kind === "sc") return "1 Schwingung";
+  return (it.pcm.length / it.rate).toFixed(2).replace(".", ",") + " s";
+}
+function render() {
+  const tb = $("#list"); tb.innerHTML = "";
+  if (!items.length) tb.innerHTML = '<tr><td colspan="7" class="empty">Noch keine Samples.</td></tr>';
+  items.forEach((it, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="num">${i + 1}</td>
+      <td><input class="name" maxlength="12" value="${it.name}"></td>
+      <td>${it.src ? `<select class="kind"><option value="sample">Sample</option><option value="sc">Single Cycle</option></select>`
+                   : `<span class="tag ${it.kind === "sc" ? "sc" : ""}">${it.kind === "sc" ? "Single Cycle" : "Sample"}</span>`}</td>
+      <td class="hide">${fmtSec(it)}</td>
+      <td>${it.kind === "sc" ? '<span class="small">16 Bit</span>'
+            : '<select class="fmt"><option value="0">16 Bit</option><option value="1">4 Bit</option></select>'}</td>
+      <td class="hide">${fmtKB(bytesOf(it))}</td>
+      <td style="white-space:nowrap"><button class="icon play" title="Anhören, so wie es auf dem FM-1 klingt">▶</button>
+        <button class="icon up" title="nach oben" ${i ? "" : "disabled"}>↑</button>
+        <button class="icon down" title="nach unten" ${i < items.length - 1 ? "" : "disabled"}>↓</button>
+        <button class="icon del" title="entfernen">✕</button></td>`;
+    const nm = tr.querySelector(".name");
+    nm.onchange = () => { it.name = cleanName(nm.value); nm.value = it.name; };
+    const kd = tr.querySelector(".kind");
+    if (kd) { kd.value = it.kind; kd.onchange = async () => { it.kind = kd.value; await convert(it); render(); }; }
+    const fm = tr.querySelector(".fmt");
+    if (fm) { fm.value = String(it.fmt); fm.onchange = () => { it.fmt = +fm.value; if (it.fmt === 0) it.enc = null; render(); }; }
+    tr.querySelector(".play").onclick = () => play(it);
+    tr.querySelector(".up").onclick = () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; render(); };
+    tr.querySelector(".down").onclick = () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; render(); };
+    tr.querySelector(".del").onclick = () => { items.splice(i, 1); render(); };
+    tb.appendChild(tr);
+  });
+  const used = HEAD + items.reduce((s, it) => s + bytesOf(it), 0), full = used > ROOM || items.length > MAXN;
+  $("#meter").classList.toggle("full", full);
+  $("#meter > div").style.width = Math.min(100, 100 * used / ROOM) + "%";
+  const free = ROOM - used;
+  $("#memtext").textContent = `${fmtKB(used)} von ${fmtKB(ROOM)} belegt · ${items.length} Samples · ` +
+    (free >= 0 ? `noch frei: ${fmtKB(free)} (etwa ${(free / 2 / RATE22).toFixed(1).replace(".", ",")} s in 16 Bit, ${(free / 132 * 256 / RATE22).toFixed(1).replace(".", ",")} s in 4 Bit)`
+               : `zu viel: ${fmtKB(-free)} – entferne Samples oder wähle 4 Bit`);
+  $("#send").disabled = !conn || full || fileIndex < 0;
+}
+function play(it) {
+  const ctx = player || (player = new AudioContext());
+  const pcm = it.fmt === 1 ? imaDecode(encoded(it), it.pcm.length) : it.pcm;
+  const buf = ctx.createBuffer(1, pcm.length, Math.max(3000, Math.min(768000, Math.round(it.rate))));
+  const ch = buf.getChannelData(0); for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 32768;
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; s.connect(g); g.connect(ctx.destination);
+  if (it.kind === "sc") { s.loop = true; g.gain.setValueAtTime(0.5, ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime + 1.2, 0.05); s.start(); s.stop(ctx.currentTime + 1.6); }
+  else s.start();
+}
+async function addFiles(files) {
+  const ctx = player || (player = new AudioContext());
+  for (const f of files) {
+    if (items.length >= MAXN) { msg(`Höchstens ${MAXN} Samples.`, true); break; }
+    try {
+      const ab = await ctx.decodeAudioData(await f.arrayBuffer());
+      const mono = new Float32Array(ab.length);
+      for (let c = 0; c < ab.numberOfChannels; c++) { const d = ab.getChannelData(c); for (let i = 0; i < d.length; i++) mono[i] += d[i] / ab.numberOfChannels; }
+      const it = { name: cleanName(f.name), kind: ab.length <= SC_MAX && ab.length >= 16 ? "sc" : "sample", fmt: 0,
+                   src: { data: mono, rate: ab.sampleRate } };
+      await convert(it);
+      items.push(it);
+    } catch (e) { msg(`„${f.name}“ ließ sich nicht lesen.`, true); }
+  }
+  render();
+}
+
+// ------------------------------------------------------------- der FM-1
+function msg(t, bad = false, ok = false) { const m = $("#msg"); m.textContent = t; m.className = "status" + (bad ? " bad" : ok ? " ok" : ""); }
+function progress(a, n) { const p = $("#prog"); p.style.display = n ? "block" : "none"; p.firstElementChild.style.width = (n ? 100 * a / n : 0) + "%"; }
+async function connect() {
+  const st = $("#conn");
+  try {
+    st.textContent = "Suche den FM-1 …"; st.className = "status";
+    const access = await navigator.requestMIDIAccess({ sysex: true });
+    const found = await findCompanions(access);
+    const OK = (n) => n === "AmperBeats" || n === "FM1DT";   /* (FM1DT: der fruehere Name) */
+    const f = found.find((x) => OK(x.hello.name)) || found[0];
+    if (!f) throw new Error("Kein FM-1 gefunden. Ist er per USB angeschlossen und läuft AmperBeats?");
+    if (!OK(f.hello.name)) throw new Error(`Gefunden: ${f.hello.name}. Bitte zuerst die AmperBeats-Firmware aufspielen.`);
+    conn = new Companion(f.input, f.output, { timeout: 1500, tries: 3 });
+    const files = await conn.files();
+    const sf = files.find((x) => x.name === "samples");
+    fileIndex = sf ? sf.index : -1;
+    st.textContent = `Verbunden: ${f.hello.name} ${f.hello.appVersion}`; st.className = "status ok";
+    $("#reload").disabled = false;
+    if (sf && sf.size) await reload(); else render();
+  } catch (e) { st.textContent = e.message || String(e); st.className = "status bad"; }
+}
+async function reload() {
+  try {
+    msg("Lese die Samples vom FM-1 …");
+    const files = await conn.files(), sf = files.find((x) => x.name === "samples");
+    if (!sf || !sf.size) { items = []; render(); msg("Auf dem FM-1 sind noch keine eigenen Samples."); return; }
+    const data = await conn.read(sf.index, progress);
+    items = parseBank(data); progress(0, 0); render();
+    msg(`${items.length} Samples vom FM-1 geladen.`, false, true);
+  } catch (e) { progress(0, 0); msg("Lesen fehlgeschlagen: " + (e.message || e), true); }
+}
+async function send() {
+  try {
+    $("#send").disabled = true;
+    const bank = buildBank();
+    msg("Übertrage …");
+    await conn.write(fileIndex, bank, progress);
+    progress(0, 0);
+    msg(`Fertig: ${items.length} Samples auf dem FM-1 (${fmtKB(bank.length)}).`, false, true);
+  } catch (e) {
+    progress(0, 0);
+    msg(e.code === "busy" ? "Der Sequenzer läuft: bitte am FM-1 mit PLAY anhalten und noch einmal übertragen."
+                          : "Übertragung fehlgeschlagen: " + (e.message || e), true);
+  }
+  render();
+}
+
+// ------------------------------------------------------------------ Bedienung
+const drop = $("#drop");
+drop.onclick = () => $("#file").click();
+$("#file").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); addFiles([...e.dataTransfer.files]); };
+$("#norm").onchange = async () => { for (const it of items) if (it.src) await convert(it); render(); };
+$("#connect").onclick = connect;
+$("#reload").onclick = reload;
+$("#send").onclick = send;
+$("#save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buildBank()], { type: "application/octet-stream" }));
+  a.download = "fm1dt-samples.fdsb"; a.click();
+};
+$("#open").onclick = () => $("#bankfile").click();
+$("#bankfile").onchange = async (e) => {
+  try { items = parseBank(new Uint8Array(await e.target.files[0].arrayBuffer())); render(); msg(`${items.length} Samples aus der Datei geladen.`, false, true); }
+  catch (err) { msg(err.message || String(err), true); }
+  e.target.value = "";
+};
+if (!navigator.requestMIDIAccess) { $("#conn").textContent = "Dieser Browser kann kein MIDI. Bitte Chrome verwenden."; $("#conn").className = "status bad"; $("#connect").disabled = true; }
+render();
+</script>
+</body>
+</html>

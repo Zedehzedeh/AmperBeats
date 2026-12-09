@@ -1,0 +1,38 @@
+# Live-Aufnahme (120 BPM: ein Schritt = 125 ms)
+wait 600
+# Spur 6 (TOM) ist leer
+expect seq5 0
+press REC
+tap PLAY
+release REC
+wait 30
+expect live 1
+expect running 1
+expect rec 0
+shot live.png
+# knapp nach Schritt 3 (Beginn ~ 250 ms nach Start) -> Schritt 3 (Bit 2)
+wait 270
+key 9 down
+wait 20
+key 9 up
+wait 20
+# knapp vor Schritt 7 (Beginn bei 750 ms): bei ~ 700 ms -> Schritt 7 (Bit 6)
+wait 360
+key 9 down
+wait 20
+key 9 up
+wait 400
+# MIDI-Note auf Kanal 6
+midi TRS 95 3C 64
+wait 10
+midi TRS 85 3C 00
+wait 30
+# REC beendet Live, Sequenzer laeuft weiter
+tap REC
+wait 30
+expect live 0
+expect running 1
+expect rec 0
+expect edited 1
+tap PLAY
+wait 30

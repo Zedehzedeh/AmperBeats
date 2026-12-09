@@ -1,0 +1,21 @@
+# AmperBeats: Build- und Seiten-Einstellungen (base/tools/build.py)
+name = "AmperBeats"
+id_prefix = "FM-1_26737"       # eigene Kennung (AMPER auf der Telefontastatur); Releases FM-1_26737XXYYZZ
+usb_manufacturer = "AmperBeats"
+usb_product = "AmperBeats FM-1"
+o2 = ["dsp/engine.c", "dsp/samples.c"]
+words = "words.tsv"
+ble = false
+companion = true
+# die Seite (tools/make_site.py, tools/publish_site.sh)
+tagline = "an 8-track sample groovebox for the FM-1"
+repo = "https://github.com/Zedehzedeh/AmperBeats"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal and contributors, and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments)."
+# firmware.json, fuer Firmware-Sammlungen (base/docs/FIRMWARE-JSON.md)
+author = "Ambrosius Amper"
+description = "An 8-track sample groovebox inspired by the Elektron Digitakt: a 16-step sequencer with parameter locks, trig conditions, retrigs, per-track lengths and swing; filter, envelopes and LFO per track; delay, reverb and a master compressor with sidechain; your own samples; Digitakt MIDI CC numbers; sends MIDI clock over USB."
+tags = ["groovebox", "sampler", "sequencer", "drum-machine"]
+install = "https://thefirmwarehub.com/"
+site = "https://zedehzedeh.github.io/AmperBeats/"
+screenshot = "app/docs/img/card.png"

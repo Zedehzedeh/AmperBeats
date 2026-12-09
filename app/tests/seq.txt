@@ -1,0 +1,41 @@
+# Sequenzer im Host-Simulator
+master 4096
+wait 600
+expect seq0 4369
+expect step 255
+wav seq.wav
+tap PLAY
+wait 10
+expect running 1
+wait 2000
+shot seq.png
+expect lost 0
+tap PLAY
+wait 50
+expect running 0
+expect step 255
+wavstop
+tap REC
+wait 30
+key 2 down
+wait 20
+key 2 up
+wait 20
+expect seq0 4371
+tap REC
+wait 30
+key 3 down
+wait 20
+key 3 up
+wait 20
+expect sel 1
+turn ALGO 10
+wait 30
+expect bpm 130
+tap REC
+key 0 down
+wait 20
+key 0 up
+wait 20
+expect seq1 4113
+shot rec.png

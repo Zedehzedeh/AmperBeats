@@ -1,0 +1,28 @@
+# linke Regler
+wait 600
+expect sel 0
+turn SELECT 2
+wait 30
+expect sel 2
+turn SELECT 20
+wait 30
+expect sel 7
+turn SELECT -1
+wait 30
+expect sel 6
+# PRESETS: Sample der Spur 7 (ohne Bank: 8 Test-Klaenge)
+expect cc6_19 6
+turn PRESET -2
+wait 20
+expect cc6_19 4
+expect sounding6 0
+wait 200
+expect sounding6 1
+shot left.png
+turn PRESET 20
+wait 30
+expect cc6_19 7
+turn PRESET -30
+wait 30
+expect cc6_19 0
+expect edited 1

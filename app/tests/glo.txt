@@ -1,0 +1,62 @@
+# Menue GLO: drei Seiten, Clock / Start-Stop, Master, Swing, Kompressor
+wait 600
+tap GLO
+wait 30
+expect menu 6
+expect page 0
+turn K4 30
+wait 30
+expect swing 30
+expect edited 1
+turn K4 -40
+wait 30
+expect swing 0
+turn K3 -20
+wait 30
+expect master 80
+turn K3 20
+turn K1 -1
+wait 30
+expect clock 0
+turn K2 -1
+wait 30
+expect ss 0
+turn K1 1
+turn K2 1
+wait 30
+shot glo1.png
+tap GLO
+wait 30
+expect page 1
+turn K1 -60
+wait 30
+expect cmp0 67
+turn K2 1
+wait 30
+expect cmp1 2
+turn K2 5
+wait 30
+expect cmp1 3
+turn K2 -2
+turn K1 60
+wait 30
+shot glo2.png
+tap GLO
+wait 30
+expect page 2
+turn K3 1
+wait 30
+expect cmp6 1
+turn K3 20
+wait 30
+expect cmp6 8
+turn K3 -20
+wait 30
+expect cmp6 0
+shot glo3.png
+tap GLO
+wait 30
+expect page 0
+tap HOME
+wait 2500
+expect store_writes 1

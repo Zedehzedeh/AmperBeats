@@ -1,0 +1,57 @@
+# Spur merken (REC + Spurtaste + SAVE), anderes Muster, einfuegen (REC + Spurtaste + SEQ)
+wait 600
+midi TRS B2 4A 30
+tap SAVE
+wait 100
+expect store_writes 1
+tap REC
+wait 20
+key 5 down
+wait 20
+key 5 up
+press OCT-
+wait 20
+key 14 down
+wait 20
+key 14 up
+release OCT-
+tap EDIT
+wait 20
+key 0 down
+wait 20
+turn K1 -10
+wait 20
+key 0 up
+wait 20
+tap HOME
+expect nlock 1
+key 5 down
+wait 20
+tap SAVE
+wait 20
+key 5 up
+wait 100
+expect store_writes 1
+tap REC
+press SEQ
+key 2 down
+wait 20
+key 2 up
+release SEQ
+wait 50
+expect pat 1
+expect nlock 0
+tap REC
+wait 20
+key 13 down
+wait 20
+tap SEQ
+wait 20
+key 13 up
+wait 20
+expect seq5 21845
+expect tlen5 9
+expect cc5_74 48
+expect nlock 1
+expect pat 1
+expect edited 1

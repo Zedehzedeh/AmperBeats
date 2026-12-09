@@ -1,0 +1,337 @@
+# Locks: speichern + Neustart, Live-Aufnahme, Grenze 40
+wait 600
+tap REC
+tap EDIT
+wait 20
+key 0 down
+wait 20
+turn K1 -60
+wait 20
+key 0 up
+wait 20
+tap REC
+tap SAVE
+wait 100
+expect nlock 1
+expect edited 0
+flash_dump /tmp/lk/f.bin
+flash_load /tmp/lk/f.bin
+reboot
+wait 600
+expect pat 0
+expect nlock 1
+tap PLAY
+wait 40
+expect cc0_74 67
+wait 500
+expect cc0_74 127
+tap PLAY
+wait 50
+# Live: REC + PLAY, Controller dreht Spur 1 Kanal 1 CC 75 auf Schritt 1 (hat Anschlag)
+press REC
+tap PLAY
+release REC
+wait 5
+midi TRS B0 4B 64
+wait 10
+expect nlock 2
+expect cc0_75 100
+# auf Schritt 2 (kein Anschlag): nichts
+wait 140
+midi TRS B0 4B 20
+wait 10
+expect nlock 2
+expect cc0_75 32
+tap PLAY
+wait 50
+# Grenze: 8 Spuren x 5 Schritte = 40, der 41. passt nicht
+tap REC
+tap EDIT
+wait 20
+key 0 down
+wait 10
+tap HOME
+key 0 up
+wait 10
+expect nlock 0
+key 1 down
+wait 10
+key 1 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+key 3 down
+wait 10
+key 3 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+key 5 down
+wait 10
+key 5 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+key 8 down
+wait 10
+key 8 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+key 10 down
+wait 10
+key 10 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+key 13 down
+wait 10
+key 13 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+key 15 down
+wait 10
+key 15 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+key 17 down
+wait 10
+key 17 up
+wait 10
+key 0 down
+wait 10
+turn K2 5
+wait 10
+key 0 up
+wait 10
+key 2 down
+wait 10
+turn K2 5
+wait 10
+key 2 up
+wait 10
+key 4 down
+wait 10
+turn K2 5
+wait 10
+key 4 up
+wait 10
+key 6 down
+wait 10
+turn K2 5
+wait 10
+key 6 up
+wait 10
+key 7 down
+wait 10
+turn K2 5
+wait 10
+key 7 up
+wait 10
+expect nlock 40
+key 9 down
+wait 10
+turn K2 5
+wait 10
+key 9 up
+wait 10
+expect nlock 40
+shot full.png

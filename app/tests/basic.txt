@@ -1,0 +1,46 @@
+# FM1DT Schritt 1 im Host-Simulator
+wait 600
+expect sel 0
+wav all.wav
+key 0 down
+wait 20
+expect sounding0 1
+key 0 up
+wait 400
+key 2 down
+wait 20
+expect sel 1
+key 2 up
+wait 300
+midi TRS 92 3C 64
+wait 20
+expect sounding2 1
+expect sel 2
+midi TRS 82 3C 00
+wait 200
+midi TRS B7 4A 30
+midi TRS B7 4B 64
+midi TRS B7 51 50
+wait 20
+expect cc7_74 48
+expect cc7_75 100
+expect sel 7
+midi TRS 97 3C 64
+wait 30
+shot play.png
+midi TRS 97 43 64
+wait 300
+midi TRS 87 43 00
+wait 400
+midi TRS B0 50 20
+midi TRS B0 4F 00
+midi TRS 90 3C 7F
+wait 200
+expect sounding0 0
+midi TRS 99 30 64
+wait 50
+expect sounding0 1
+wavstop
+tap PLAY
+wait 500
+expect running 1

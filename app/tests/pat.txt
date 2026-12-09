@@ -1,0 +1,61 @@
+# Muster speichern und laden
+wait 600
+expect pat 0
+expect edited 0
+# Platz 1 nicht belegt: Startmuster laeuft
+expect seq0 4369
+# einen Wert aendern, kurz SAVE: auf Platz 1
+midi TRS B0 4A 30
+wait 20
+expect edited 1
+tap SAVE
+wait 50
+expect edited 0
+expect store_writes 1
+# Muster aendern, SAVE halten + Taste 2 (weiss, Index 1 = Taste 2): auf Platz 2
+tap REC
+key 0 down
+wait 20
+key 0 up
+wait 20
+tap REC
+expect seq0 4368
+press SAVE
+key 2 down
+wait 30
+key 2 up
+release SAVE
+wait 50
+expect pat 1
+# Platz 1 laden (im Stand: sofort)
+press SEQ
+key 0 down
+wait 30
+key 0 up
+release SEQ
+wait 50
+expect pat 0
+expect seq0 4369
+expect cc0_74 48
+# laufend: Platz 2 vormerken, wechselt bei Schritt 1
+tap PLAY
+wait 300
+press SEQ
+key 2 down
+wait 30
+key 2 up
+release SEQ
+wait 30
+expect pending 1
+expect pat 0
+wait 2200
+expect pending -1
+expect pat 1
+expect seq0 4368
+shot pat.png
+tap PLAY
+# nach dem Neustart: Platz 2
+reboot
+wait 600
+expect pat 1
+expect seq0 4368

@@ -1,0 +1,32 @@
+# Menue AMP (ENV)
+wait 600
+tap ENV
+wait 30
+expect menu 3
+expect page 0
+turn K1 10
+wait 30
+expect cc0_78 10
+turn K3 -60
+wait 30
+expect cc0_80 67
+shot amp1.png
+tap ENV
+wait 30
+expect page 1
+turn K1 -20
+wait 30
+expect cc0_95 80
+turn K2 -14
+wait 30
+expect cc0_10 50
+turn K4 30
+wait 30
+expect cc0_83 30
+shot amp2.png
+tap EDIT
+wait 30
+expect menu 2
+tap HOME
+wait 30
+expect menu 0

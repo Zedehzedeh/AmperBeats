@@ -1,0 +1,40 @@
+# Delay und Hall
+master 4096
+wait 600
+expect fx85 10
+# Kick trocken
+wav dry.wav
+midi TRS 90 3C 7F
+wait 1500
+wavstop
+# mit Delay: Anteil 127, Rueckkopplung 80
+midi TRS B0 52 7F
+midi TRS B8 58 50
+wait 20
+expect fx88 80
+wav dly.wav
+midi TRS 90 3C 7F
+wait 1500
+wavstop
+# mit Hall statt Delay
+midi TRS B0 52 00
+midi TRS B0 53 7F
+midi TRS B8 19 64
+wait 20
+wav rev.wav
+midi TRS 90 3C 7F
+wait 2500
+wavstop
+shot fx.png
+# speichern, Werte aendern, wieder laden
+tap SAVE
+wait 50
+midi TRS B8 19 10
+wait 20
+press SEQ
+key 0 down
+wait 30
+key 0 up
+release SEQ
+wait 50
+expect fx25 100

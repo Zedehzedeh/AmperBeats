@@ -1,0 +1,69 @@
+# Menue FX: Umschalter
+wait 600
+expect menu 0
+tap FX
+wait 30
+expect menu 1
+expect page 0
+turn K1 4
+wait 30
+expect fx85 14
+turn K2 -10
+wait 30
+expect fx88 50
+turn K3 1
+wait 30
+expect fx86 127
+shot menu1.png
+# Druck: HALL, bleibt offen
+tap FX
+wait 30
+expect page 1
+wait 2000
+expect page 1
+turn K2 20
+wait 30
+expect fx25 100
+shot menu2.png
+# lange gehalten: schaltet trotzdem nur um
+press FX
+wait 800
+release FX
+wait 30
+expect page 0
+tap FX
+wait 30
+expect page 1
+# schliessen und wieder oeffnen: die zuletzt gewaehlte Seite
+tap HOME
+wait 30
+expect menu 0
+tap FX
+wait 30
+expect menu 1
+expect page 1
+tap FX
+wait 30
+expect page 0
+# Delay-Zeit: Grenzen, Umrechnung von CC 85
+turn K1 30
+wait 30
+expect fx85 17
+turn K1 -40
+wait 30
+expect fx85 0
+midi TRS B8 55 30
+wait 30
+expect fx85 12
+midi TRS B8 55 0B
+wait 30
+expect fx85 5
+turn ALGO -60
+wait 30
+midi TRS B8 55 7F
+wait 30
+expect fx85 16
+shot menu3.png
+tap HOME
+wait 30
+expect edited 1

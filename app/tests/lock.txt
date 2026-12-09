@@ -1,0 +1,62 @@
+# Parameter-Locks
+wait 600
+expect seq0 4369
+expect nlock 0
+tap REC
+wait 20
+tap EDIT
+wait 20
+# Schritt 1 (gesetzt) halten, Filter drehen: Lock, der Schritt bleibt
+key 0 down
+wait 20
+expect hold 0
+turn K1 -60
+wait 20
+shot lock_menu.png
+key 0 up
+wait 20
+expect nlock 1
+expect seq0 4369
+expect cc0_74 127
+# abspielen: Schritt 1 mit 67, Schritt 5 wieder 127
+tap HOME
+tap REC
+wait 20
+tap PLAY
+wait 40
+expect cc0_74 67
+shot lock_grid.png
+wait 500
+expect cc0_74 127
+tap PLAY
+wait 50
+expect cc0_74 127
+# Schritt 2 (leer) halten: wird gesetzt; Sample-Lock mit PRESETS
+tap REC
+wait 20
+key 2 down
+wait 20
+turn PRESET 2
+wait 20
+key 2 up
+wait 20
+expect seq0 4371
+expect nlock 2
+expect cc0_19 0
+# Schritt 1 halten + HOME: seine Locks weg, Schritt bleibt
+key 0 down
+wait 20
+tap HOME
+wait 20
+key 0 up
+wait 20
+expect nlock 1
+expect seq0 4371
+# Schritt 2 nur antippen: weg, mit seinem Lock
+key 2 down
+wait 20
+key 2 up
+wait 20
+expect seq0 4369
+expect nlock 0
+tap REC

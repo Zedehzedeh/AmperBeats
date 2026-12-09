@@ -1,0 +1,52 @@
+wait 600
+midi TRS B1 5F 00
+midi TRS B2 5F 00
+midi TRS B3 5F 00
+midi TRS B4 5F 00
+midi TRS B5 5F 00
+midi TRS B6 5F 00
+midi TRS B7 5F 00
+midi TRS B0 50 08
+midi TRS B0 4F 00
+midi TRS B0 13 02
+tap REC
+wait 20
+tap ARP
+wait 20
+key 0 down
+wait 20
+turn K3 3
+wait 20
+turn K4 -63
+wait 20
+shot rt_menu.png
+key 0 up
+wait 20
+expect nlock 2
+expect seq0 4369
+key 7 down
+wait 20
+turn K3 5
+wait 20
+turn K4 50
+wait 20
+key 7 up
+wait 20
+expect nlock 4
+tap REC
+tap HOME
+wait 20
+wav rt.wav
+tap PLAY
+wait 990
+shot rt_grid.png
+tap PLAY
+wavstop
+tap REC
+key 0 down
+wait 20
+turn K3 -3
+wait 20
+key 0 up
+wait 20
+expect nlock 2

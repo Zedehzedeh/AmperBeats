@@ -1,0 +1,54 @@
+# Mute: weisse Tasten 9-16 schalten Spur 1-8 stumm; im Muster gespeichert
+wait 600
+midi TRS B1 5F 00
+midi TRS B2 5F 00
+midi TRS B3 5F 00
+midi TRS B4 5F 00
+midi TRS B5 5F 00
+midi TRS B6 5F 00
+midi TRS B7 5F 00
+key 14 down
+wait 20
+key 14 up
+wait 20
+expect mute 1
+expect edited 1
+wav muted.wav
+tap PLAY
+wait 1000
+shot mute_grid.png
+tap PLAY
+wavstop
+key 14 down
+wait 20
+key 14 up
+wait 20
+expect mute 0
+key 26 down
+wait 20
+key 26 up
+wait 20
+expect mute 128
+tap SAVE
+wait 100
+press SEQ
+key 2 down
+wait 20
+key 2 up
+release SEQ
+wait 50
+expect pat 1
+expect mute 0
+press SEQ
+key 0 down
+wait 20
+key 0 up
+release SEQ
+wait 50
+expect pat 0
+expect mute 128
+flash_dump /tmp/mu/f.bin
+flash_load /tmp/mu/f.bin
+reboot
+wait 600
+expect mute 128

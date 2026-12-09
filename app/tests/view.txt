@@ -1,0 +1,17 @@
+# HOME ohne Menue: in der oeffentlichen Fassung bleibt der Sequenzer; im Menue: zurueck
+wait 600
+expect view 0
+tap PLAY
+wait 700
+shot view_seq.png
+tap HOME
+wait 30
+expect view 0
+tap ENV
+wait 30
+expect menu 3
+tap HOME
+wait 30
+expect menu 0
+expect view 0
+tap PLAY

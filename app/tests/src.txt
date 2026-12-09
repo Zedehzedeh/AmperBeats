@@ -1,0 +1,45 @@
+# Menue SRC (SEL): Tonhoehe, Abspielart, Bits, Pegel, Ausschnitt, Platz
+wait 600
+tap SEL
+wait 30
+expect menu 4
+expect page 0
+turn K1 12
+wait 30
+expect cc0_16 96
+turn K1 -12
+wait 30
+expect cc0_16 64
+turn K2 1
+wait 30
+expect cc0_17 48
+turn K2 5
+wait 30
+expect cc0_17 112
+turn K2 -9
+wait 30
+expect cc0_17 16
+turn K3 64
+wait 30
+expect cc0_18 64
+turn K3 -64
+turn K4 -50
+wait 30
+expect cc0_23 50
+shot src1.png
+tap SEL
+wait 30
+expect page 1
+turn K1 32
+wait 30
+expect cc0_20 32
+turn K2 -63
+wait 30
+expect cc0_21 64
+turn K4 2
+wait 30
+expect cc0_19 2
+shot src2.png
+tap HOME
+wait 30
+expect menu 0

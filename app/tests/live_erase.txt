@@ -1,0 +1,19 @@
+wait 600
+expect seq0 4369
+press REC
+tap PLAY
+release REC
+wait 100
+key 1 down
+wait 2100
+key 1 up
+wait 30
+expect seq0 0
+expect seq1 4112
+tap REC
+wait 30
+key 1 down
+wait 600
+key 1 up
+expect seq1 4112
+tap PLAY
