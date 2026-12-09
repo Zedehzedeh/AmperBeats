@@ -52,8 +52,8 @@ wavstop
 wait 50
 tap SAVE
 wait 100
-flash_dump /tmp/cd/f.bin
-flash_load /tmp/cd/f.bin
+flash_dump app/build/host/tests/cd_f.bin
+flash_load app/build/host/tests/cd_f.bin
 reboot
 wait 600
 expect ncond 4

@@ -14,8 +14,8 @@ tap SAVE
 wait 100
 expect nlock 1
 expect edited 0
-flash_dump /tmp/lk/f.bin
-flash_load /tmp/lk/f.bin
+flash_dump app/build/host/tests/lk_f.bin
+flash_load app/build/host/tests/lk_f.bin
 reboot
 wait 600
 expect pat 0
