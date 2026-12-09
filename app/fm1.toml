@@ -1,6 +1,6 @@
 # AmperBeats: Build- und Seiten-Einstellungen (base/tools/build.py)
 name = "AmperBeats"
-id_prefix = "FM-1_26737"       # eigene Kennung (AMPER auf der Telefontastatur); Releases FM-1_26737XXYYZZ
+id_prefix = "FM-1_2673"        # eigene Kennung (AMPE auf der Telefontastatur); Releases FM-1_2673XXYYZZ
 usb_manufacturer = "AmperBeats"
 usb_product = "AmperBeats FM-1"
 o2 = ["dsp/engine.c", "dsp/samples.c"]
